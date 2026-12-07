@@ -2,155 +2,350 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ร้านขนมเทียนสองนาง 1.08</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📦 ร้านขนมเทียนสองนาง 1.18</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
   <style>
-    button, input, select, textarea { touch-action: manipulation; }
-    body { background-color: #fcf3eb; font-family: 'Sarabun', sans-serif; padding-bottom: 100px; }
-    .header-bg {
-      background-color: #ffe0b2;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://raw.githubusercontent.com/songnang/liff/main/songnang-bg.png');
-      background-size: cover; background-position: center; color: #d35400; padding: 25px 15px; border-radius: 0 0 30px 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-    .card { border: none; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; overflow: hidden; }
-    .card-header { background-color: #d35400; color: white; font-weight: bold; border-bottom: none; }
-    .btn-qty { width: 35px; height: 35px; padding: 0; border-radius: 50%; font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
-    .form-control, .form-select { border-radius: 10px; border: 1px solid #ffcc80; }
-    .form-control:focus, .form-select:focus { border-color: #d35400; box-shadow: 0 0 0 0.2rem rgba(211, 84, 0, 0.25); }
-    .qty-input { border: 1px solid #ddd !important; border-radius: 5px !important; margin: 0 5px; }
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 14px 20px; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); z-index: 1000; border-radius: 20px 20px 0 0; }
-    #loading-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fcf3eb; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
-    #main-app { display: none; }
-    .spinner-orange { width: 3rem; height: 3rem; color: #d35400; }
-    .greeting-text { font-size: 1.1em; color: #0288d1; font-weight: bold; margin-top: 10px; background: rgba(255,255,255,0.85); padding: 5px 15px; border-radius: 20px; display: inline-block; }
+    body { background-color: #f4f6f9; font-family: 'Sarabun', sans-serif; }
+    .navbar { background-color: #d35400; color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .card-dashboard { border: none; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    .table th { background-color: #ffe0b2; color: #d35400; font-weight: bold; white-space: nowrap; }
+    .table td { vertical-align: middle; white-space: nowrap; }
+    .table-striped > tbody > tr:nth-of-type(odd) > * { background-color: #fff8f0 !important; }
+    .table-striped > tbody > tr:nth-of-type(even) > * { background-color: #ffffff !important; }
+    .table-hover > tbody > tr:hover > * { background-color: #ffe0b2 !important; }
+    .status-paid { color: #28a745; font-weight: bold; }
+    .status-wait { color: #e67e22; font-weight: bold; }
+    .nav-pills .nav-link.active { background-color: #d35400 !important; color: white !important; }
+    .nav-pills .nav-link { color: #d35400; font-weight: bold; }
+    .history-table td { white-space: normal; }
   </style>
 </head>
 <body>
 
-  <div id="loading-screen">
-    <div class="spinner-border spinner-orange mb-3" role="status"></div>
-    <h4 id="loading-text" style="color: #d35400; font-weight: bold;">กำลังเชื่อมต่อระบบ...</h4>
-    <p class="text-muted small">กรุณารอสักครู่</p>
-  </div>
+  <div id="main-ui" style="display: none;">
+    <nav class="navbar navbar-expand-lg navbar-dark p-3">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#"><i class="fas fa-store"></i> ร้านขนมเทียนสองนาง V 1.18</a>
+        <div class="d-flex align-items-center">
+          <a href="manual.html" target="_blank" class="btn btn-light btn-sm fw-bold text-danger shadow-sm rounded-pill px-3"><i class="fas fa-book"></i> คู่มือการใช้งาน</a>
+        </div>
+      </div>
+    </nav>
 
-  <div id="main-app">
-    <div class="header-bg text-center mb-4">
-      <h2 class="fw-bold mb-1"><i class="fas fa-store"></i> ร้านขนมเทียนสองนาง</h2>
-      <p class="mb-0 fw-bold">สูตรต้นตำรับ หอม หวาน อร่อย</p>
-      <div id="greeting-name" class="greeting-text">กำลังโหลดข้อมูล...</div>
-    </div>
+    <div class="container-fluid p-4">
+      <ul class="nav nav-pills mb-4 bg-white p-2 rounded shadow-sm d-inline-flex flex-wrap gap-1" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active rounded-pill px-4" id="pills-orders-tab" data-bs-toggle="pill" data-bs-target="#pills-orders" type="button" role="tab"><i class="fas fa-clipboard-list"></i> รายการสั่งซื้อ</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link rounded-pill px-4" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab" onclick="renderSumOrderTable()"><i class="fas fa-boxes"></i> ยอดเตรียมสินค้า</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link rounded-pill px-4" id="pills-monthly-tab" data-bs-toggle="pill" data-bs-target="#pills-monthly" type="button" role="tab" onclick="loadMonthlySummary()"><i class="fas fa-chart-line"></i> สรุปยอดขาย</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link rounded-pill px-4" id="pills-products-tab" data-bs-toggle="pill" data-bs-target="#pills-products" type="button" role="tab" onclick="loadSettings()"><i class="fas fa-cogs"></i> ตั้งค่าสินค้า</button></li>
+      </ul>
 
-    <div class="container">
-      <form id="orderForm" onsubmit="submitForm(event)">
-        <input type="hidden" id="cust_lineid" name="cust_lineid">
-        <input type="hidden" id="line_uid" name="line_uid">
-        <input type="hidden" id="total_price_hidden" name="total_price_hidden" value="0">
-        <input type="hidden" id="shipping_hidden" name="shipping_hidden" value="0">
+      <div class="tab-content" id="pills-tabContent">
+        <!-- แท็บ 1: รายการสั่งซื้อ -->
+        <div class="tab-pane fade show active" id="pills-orders" role="tabpanel">
+          <div class="card card-dashboard p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <h5 id="table-heading" class="fw-bold text-dark m-0"><i class="fas fa-list text-warning"></i> ออเดอร์ที่ต้องจัดส่ง (ตั้งแต่วันนี้)</h5>
 
-        <div class="card">
-          <div class="card-header"><i class="fas fa-shopping-basket"></i> เลือกรายการสินค้า</div>
-          <div class="card-body p-0">
-            <div id="product-list" class="list-group list-group-flush"></div>
+              <div class="d-flex align-items-center flex-wrap gap-2">
+                <div class="input-group input-group-sm shadow-sm" style="max-width: 250px;">
+                  <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                  <input type="text" id="search-history-input" class="form-control border-start-0 ps-0" placeholder="ค้นหาชื่อ หรือ เบอร์โทร..." onkeypress="if(event.key === 'Enter') searchHistory()">
+                  <button class="btn btn-primary fw-bold" type="button" onclick="searchHistory()">ค้นหา</button>
+                </div>
 
-            <!-- แถบแจ้งเตือนขั้นต่ำขนมเข่งแบบ Inline (ไม่เด้ง Popup รบกวนตอนกด +) -->
-            <div id="kheng-warning" class="alert alert-danger rounded-0 mb-0 py-2 px-3 small fw-bold" style="display: none;"></div>
+                <button id="btn-filter" class="btn btn-outline-secondary btn-sm fw-bold shadow-sm" onclick="toggleFilterMode()">
+                  <i class="fas fa-history"></i> ดูออเดอร์ย้อนหลัง
+                </button>
 
-            <div class="p-3 bg-light text-center border-top">
-              <span class="text-muted small">น้ำหนักขนมที่ส่ง EMS ได้รวม: <strong id="slip_weight" class="text-danger">0.00</strong> กก.</span>
+                <button id="btn-sort" class="btn btn-outline-primary btn-sm fw-bold shadow-sm" onclick="toggleSortMode()">
+                  <i class="fas fa-sort-amount-down"></i> เรียงจากเวลาสั่งซื้อ
+                </button>
+
+                <button class="btn btn-outline-secondary btn-sm fw-bold shadow-sm" onclick="loadData()">
+                  <i class="fas fa-sync-alt"></i> รีเฟรช
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover table-bordered table-striped align-middle">
+                <thead>
+                  <tr>
+                    <th>เวลาสั่งซื้อ</th>
+                    <th>วันจัดส่ง</th>
+                    <th>เวลา</th>
+                    <th>LINE ID</th>
+                    <th>ชื่อลูกค้า</th>
+                    <th>เบอร์โทร</th>
+                    <th>วิธีรับของ</th>
+                    <th>สถานะออเดอร์</th>
+                    <th>ยืนยันรับยอด</th>
+                    <th>สถานะบิลใหม่</th>
+                    <th class="text-center">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body">
+                  <tr><td colspan="11" class="text-center py-4"><div class="spinner-border text-warning" role="status"></div> กำลังโหลดข้อมูล...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header"><i class="fas fa-truck"></i> ข้อมูลการจัดส่ง</div>
-          <div class="card-body">
-            <div class="mb-3">
-              <label class="form-label fw-bold text-secondary small">วิธีรับสินค้า <span class="text-danger">*</span></label>
-              <select class="form-select fw-bold text-primary" id="deliver_method" name="deliver_method" onchange="updateCart()" required>
-                <option value="รับเองหน้าร้าน">1. รับเองหน้าร้าน</option>
-                <option value="รับเอง Rider">2. รับเอง Rider</option>
-                <option value="Rider (Lineman/Grab/LalaMove)">3. Rider (Lineman/Grab/LalaMove)</option>
-                <option value="EMS">4. EMS</option>
-              </select>
-            </div>
-
-            <div class="row g-2 mb-3">
-              <div class="col-6">
-                <label class="form-label fw-bold text-secondary small">วันที่รับของ</label>
-                <input type="date" class="form-control" id="deliver_date" name="deliver_date" required>
-              </div>
-              <div class="col-6">
-                <label class="form-label fw-bold text-secondary small">เวลาที่รับของ</label>
-                <select class="form-select" name="deliver_time" required>
-                  <option value="06:00">06:00 น.</option><option value="07:00">07:00 น.</option><option value="08:00">08:00 น.</option>
-                  <option value="09:00">09:00 น.</option><option value="10:00">10:00 น.</option><option value="11:00">11:00 น.</option>
-                  <option value="12:00">12:00 น.</option><option value="13:00">13:00 น.</option><option value="14:00">14:00 น.</option>
-                  <option value="15:00">15:00 น.</option><option value="16:00">16:00 น.</option><option value="17:00">17:00 น.</option>
-                  <option value="18:00">18:00 น.</option>
+        <!-- แท็บ 2: ยอดเตรียมสินค้า -->
+        <div class="tab-pane fade" id="pills-summary" role="tabpanel">
+          <div class="card card-dashboard p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+              <h5 class="fw-bold text-dark m-0"><i class="fas fa-box-open text-success"></i> สรุปจำนวนสินค้าที่ต้องเตรียม</h5>
+              <div class="d-flex align-items-center bg-light p-2 rounded border">
+                <label for="sumorderDateSelect" class="form-label me-2 mb-0 fw-bold text-primary">เลือกวันที่:</label>
+                <select id="sumorderDateSelect" class="form-select form-select-sm w-auto border-primary text-primary fw-bold" onchange="renderSumOrderTable()">
+                  <option value="">ไม่มีข้อมูล</option>
                 </select>
               </div>
             </div>
-
-            <div class="mb-3" id="rider_shipping_box" style="display: none;">
-              <label class="form-label fw-bold text-primary small">ระบุค่าจัดส่งตามแอป (บาท) <span class="text-danger">*</span></label>
-              <input type="number" inputmode="numeric" min="0" class="form-control border-primary" id="rider_shipping_fee" placeholder="ตัวอย่าง: 65 (เก็บปลายทางใส่ 0)" oninput="updateCart()">
+            <div class="table-responsive" id="sumorder-table-container">
+              <table class="table table-bordered align-middle text-center table-striped">
+                <thead class="table-warning border-dark">
+                  <tr>
+                    <th width="12%">เวลาจัดส่ง</th>
+                    <th width="15%">ช่องทางรับ</th>
+                    <th>เทียนเค็ม</th>
+                    <th>เทียนหวาน</th>
+                    <th>เข่งธรรมดา(คู่)</th>
+                    <th>เข่งมะพร้าว(คู่)</th>
+                    <th>ข้าวต้มมัด(มัด)</th>
+                    <th>บะจ่าง</th>
+                  </tr>
+                </thead>
+                <tbody id="sumorder-body">
+                  <tr><td colspan="8" class="text-center py-4 text-muted">กรุณารอโหลดข้อมูล...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-end mt-2">
+              <button class="btn btn-outline-success btn-sm rounded-pill shadow-sm" onclick="printSumOrder()"><i class="fas fa-print"></i> พิมพ์ยอดเตรียมสินค้า</button>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header"><i class="fas fa-user-edit"></i> ข้อมูลติดต่อ / ที่อยู่</div>
-          <div class="card-body">
-            <div class="mb-3">
-              <label class="form-label fw-bold text-secondary small">เบอร์โทรศัพท์ <span class="text-danger">*</span></label>
-              <input type="tel" inputmode="numeric" pattern="[0-9\-]*" class="form-control" id="cust_phone" name="cust_phone" placeholder="08X-XXX-XXXX" oninput="handlePhoneInput(event)" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-bold text-secondary small">ชื่อลูกค้า <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" id="cust_name" name="cust_name" required>
-            </div>
-            <div class="mb-2">
-              <label class="form-label fw-bold text-secondary small">ที่อยู่จัดส่ง / หมายเหตุถึงร้าน</label>
-              <textarea class="form-control" id="cust_add" name="cust_add" rows="3" placeholder="ระบุบ้านเลขที่ ซอย ถนน แขวง เขต จังหวัด รหัสไปรษณีย์..."></textarea>
+        <!-- แท็บ 3: สรุปยอดขายประจำเดือน -->
+        <div class="tab-pane fade" id="pills-monthly" role="tabpanel">
+          <div class="card card-dashboard p-4">
+            <h5 class="fw-bold text-dark mb-4"><i class="fas fa-chart-bar text-success"></i> สรุปยอดขายประจำเดือน <span class="text-muted fs-6">(เฉพาะออเดอร์ที่ยืนยันรับยอดแล้ว)</span></h5>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle text-center table-striped">
+                <thead class="table-dark">
+                  <tr>
+                    <th>เดือน/ปี</th>
+                    <th>จำนวนออเดอร์</th>
+                    <th>ยอดขายรวม (บาท)</th>
+                    <th>เทียนเค็ม</th>
+                    <th>เทียนหวาน</th>
+                    <th>เข่งธรรมดา(คู่)</th>
+                    <th>เข่งมะพร้าว(คู่)</th>
+                    <th>ข้าวต้มมัด(มัด)</th>
+                    <th>บะจ่าง</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-summary-body">
+                  <tr><td colspan="9" class="text-center py-4"><div class="spinner-border text-primary"></div> กำลังโหลดข้อมูล...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <div class="bottom-bar d-flex justify-content-between align-items-center">
-          <div>
-            <div class="text-muted small fw-bold mb-1">
-              ยอดชำระสุทธิ <span id="shipping-note" class="text-primary fw-normal"></span>
+        <!-- แท็บ 4: ตั้งค่าสินค้า -->
+        <div class="tab-pane fade" id="pills-products" role="tabpanel">
+          <div class="card card-dashboard p-4">
+            <h5 class="fw-bold text-dark mb-4"><i class="fas fa-sliders-h text-primary"></i> ปรับแต่งราคาสินค้าและสถานะ</h5>
+
+            <div class="mb-3 p-3 bg-light rounded border d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <span class="fw-bold text-dark"><i class="fas fa-boxes text-warning"></i> จำนวนขั้นต่ำขนมเข่ง (คู่)</span>
+              <div class="d-flex align-items-center">
+                <input type="number" inputmode="numeric" id="setting_minkheng" class="form-control text-center fw-bold border-warning" style="width: 100px;" min="0" value="0">
+                <span class="ms-2 small text-muted">(*ใส่ 0 เพื่อยกเลิกขั้นต่ำ)</span>
+              </div>
             </div>
-            <h3 class="text-danger fw-bold mb-0" style="line-height: 1;"><span id="display_total">0</span> <small class="fs-6">฿</small></h3>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th class="text-start">สินค้า</th>
+                    <th width="20%">ราคา (บาท)</th>
+                    <th width="20%">สถานะหมด (ปิดรับ)</th>
+                    <th width="20%">ซ่อนเมนู</th>
+                  </tr>
+                </thead>
+                <tbody id="settings-body">
+                  <tr><td colspan="4" class="text-center py-4"><div class="spinner-border text-primary"></div> กำลังโหลดข้อมูล...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-end mt-3">
+              <button class="btn btn-success fw-bold px-4 rounded-pill shadow-sm" onclick="saveSettings()"><i class="fas fa-save"></i> บันทึกการตั้งค่า</button>
+            </div>
           </div>
-          <button type="submit" id="btn-submit" class="btn btn-success fw-bold px-4 py-2 rounded-pill shadow-sm" disabled>
-            สั่งซื้อ <i class="fas fa-chevron-right"></i>
-          </button>
         </div>
-      </form>
+      </div>
     </div>
   </div>
 
+  <!-- Modal 1: รายละเอียดคำสั่งซื้อ -->
+  <div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-warning text-dark border-0">
+          <h5 class="modal-title fw-bold"><i class="fas fa-receipt"></i> รายละเอียดคำสั่งซื้อ</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="modal-content"></div>
+        <div class="modal-footer bg-light border-0">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+          <button type="button" class="btn btn-success" id="btn-print"><i class="fas fa-print"></i> พิมพ์ใบสั่งซื้อ</button>
+          <button type="button" class="btn btn-primary" id="btn-reconfirm"><i class="fab fa-line"></i> ส่งบิลยืนยันใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: แก้ไขข้อมูลออเดอร์ -->
+  <div class="modal fade" id="editModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-info text-white border-0">
+          <h5 class="modal-title fw-bold"><i class="fas fa-edit"></i> แก้ไขข้อมูลออเดอร์</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="editOrderForm">
+            <h6 class="fw-bold text-info border-bottom pb-2">ข้อมูลลูกค้า</h6>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6"><label class="form-label small text-muted">ชื่อลูกค้า</label><input type="text" class="form-control" id="edit_custName" required></div>
+              <div class="col-md-6"><label class="form-label small text-muted">เบอร์โทรศัพท์</label><input type="tel" class="form-control" id="edit_phone" required></div>
+              <div class="col-md-12"><label class="form-label small text-muted">ที่อยู่ลูกค้า</label><textarea class="form-control" id="edit_custAdd" rows="2"></textarea></div>
+            </div>
+            <h6 class="fw-bold text-info border-bottom pb-2">กำหนดการจัดส่ง</h6>
+            <div class="row g-2 mb-3">
+              <div class="col-md-4"><label class="form-label small text-muted">วันที่ส่ง</label><input type="text" class="form-control" id="edit_deliverDate"></div>
+              <div class="col-md-4"><label class="form-label small text-muted">เวลาส่ง</label><input type="text" class="form-control" id="edit_deliverTime"></div>
+              <div class="col-md-4"><label class="form-label small text-muted">วิธีรับของ</label><input type="text" class="form-control" id="edit_deliverBy"></div>
+              <div class="col-md-4"><label class="form-label small text-muted">สถานะการชำระเงิน</label><input type="text" class="form-control" id="edit_payment"></div>
+              <div class="col-md-8"><label class="form-label small text-muted">Note ของร้านค้า</label><input type="text" class="form-control" id="edit_note"></div>
+            </div>
+            <h6 class="fw-bold text-info border-bottom pb-2">จำนวนสินค้า</h6>
+            <div class="row g-2 mb-3">
+              <div class="col-4"><label class="form-label small text-muted">เทียนเค็ม (ลูก)</label><input type="number" inputmode="numeric" class="form-control text-center" id="edit_item_0" min="0"></div>
+              <div class="col-4"><label class="form-label small text-muted">เทียนหวาน (ลูก)</label><input type="number" inputmode="numeric" class="form-control text-center" id="edit_item_1" min="0"></div>
+              <div class="col-4"><label class="form-label small text-muted">เข่งธรรมดา (คู่)</label><input type="number" inputmode="numeric" class="form-control text-center" id="edit_item_2" min="0"></div>
+              <div class="col-4"><label class="form-label small text-muted">เข่งมะพร้าว (คู่)</label><input type="number" inputmode="numeric" class="form-control text-center" id="edit_item_3" min="0"></div>
+              <div class="col-4"><label class="form-label small text-muted">ข้าวต้มมัด (มัด)</label><input type="number" inputmode="numeric" class="form-control text-center" id="edit_item_4" min="0"></div>
+              <div class="col-4"><label class="form-label small text-muted">บะจ่าง (ลูก)</label><input type="number" inputmode="numeric" class="form-control text-center" id="edit_item_5" min="0"></div>
+              <div class="col-12 mt-2"><label class="form-label small text-danger fw-bold">ค่าจัดส่ง / ค่ากล่อง (บาท)</label><input type="number" inputmode="numeric" class="form-control" id="edit_shipping" min="0"></div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer bg-light border-0 d-flex justify-content-between">
+          <button type="button" class="btn btn-danger" onclick="deleteOrder()"><i class="fas fa-trash"></i> ลบออเดอร์</button>
+          <div>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" class="btn btn-info text-white fw-bold" onclick="saveEditOrder()"><i class="fas fa-save"></i> บันทึกการแก้ไข</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: สรุปยอดขายรายวัน -->
+  <div class="modal fade" id="dailyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-success text-white border-0">
+          <h5 class="modal-title fw-bold" id="dailyModalTitle"><i class="fas fa-calendar-day"></i> ยอดขายรายวัน</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center table-striped bg-white">
+              <thead class="table-dark">
+                <tr>
+                  <th>วันที่รับของ</th>
+                  <th>จำนวนออเดอร์</th>
+                  <th>ยอดขายรวม (บาท)</th>
+                  <th>เทียนเค็ม</th>
+                  <th>เทียนหวาน</th>
+                  <th>เข่งธรรมดา(คู่)</th>
+                  <th>เข่งมะพร้าว(คู่)</th>
+                  <th>ข้าวต้มมัด(มัด)</th>
+                  <th>บะจ่าง</th>
+                </tr>
+              </thead>
+              <tbody id="daily-summary-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: แสดงประวัติการสั่งซื้อของลูกค้า -->
+  <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-primary text-white border-0">
+          <h5 class="modal-title fw-bold" id="historyModalTitle"><i class="fas fa-history"></i> ประวัติการสั่งซื้อ</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center table-striped bg-white history-table">
+              <thead class="table-dark">
+                <tr>
+                  <th width="15%">ออเดอร์ / วันที่สั่ง</th>
+                  <th width="25%">ข้อมูลลูกค้า &amp; ที่อยู่</th>
+                  <th width="20%">รายการสินค้า</th>
+                  <th width="15%">วันที่จัดส่ง</th>
+                  <th width="10%">ยอดรวม</th>
+                  <th width="15%">หมายเหตุ (Note)</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
   <script>
     // ========================================================
-    // ⚠️ ลิงก์ Web App และ LIFF ID ของร้าน
+    // ⚠️ ลิงก์ Web App ของ Google Apps Script ที่ Deploy ล่าสุด
     // ========================================================
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzWc15zr2NcgV88XvwNumRrXng57Saka0Nhj8PAGpPZ2yT0lg15xGA-18luLVoteDSF/exec";
-    const LIFF_ID = "2009156099-XkhIO3sS";
-    const RIDER_METHOD_VALUE = "Rider (Lineman/Grab/LalaMove)";
 
-    let products = [];
-    let isDataLoaded = false;
-    let isSubmitting = false;
-    let lineProfile = null;
-    let minKhengRequired = 30;
+    let masterOrders = [];          // ข้อมูลออเดอร์ทั้งหมดจากฐานข้อมูล
+    let globalOrders = [];          // ข้อมูลออเดอร์ที่แสดงอยู่ในตารางปัจจุบัน
+    let currentFilterMode = 'upcoming'; // 'upcoming' | 'past'
+    let currentSortMode = 'deliver';    // 'deliver' | 'order'
+    let currentProducts = [];
+    let monthlySummaryData = [];
+    let editingOrderIndex = -1;
+    let API_PIN = "";
 
+    const detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
+    const editModal = new bootstrap.Modal(document.getElementById('editModal'));
+    const dailyModalInstance = new bootstrap.Modal(document.getElementById('dailyModal'));
+    const historyModalInstance = new bootstrap.Modal(document.getElementById('historyModal'));
+
+    // ฟังก์ชันช่วยแปลงตัวอักษรพิเศษป้องกัน HTML เพี้ยน
     function escHtml(str) {
       return String(str === null || str === undefined ? '' : str)
         .replace(/&/g, '&amp;')
@@ -159,319 +354,851 @@
         .replace(/"/g, '&quot;');
     }
 
-    // แปลงวันที่เป็น YYYY-MM-DD ตามเวลาท้องถิ่น (ไม่คลาดเคลื่อนจาก UTC)
-    function formatLocalDateISO(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    function toNum(val) {
+      const n = Number(String(val || 0).replace(/,/g, ''));
+      return isNaN(n) ? 0 : n;
     }
 
-    const timeoutTimer = setTimeout(() => {
-      if (!isDataLoaded) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'การเชื่อมต่อล่าช้า',
-          text: 'ระบบทำงานหนัก หรืออินเทอร์เน็ตไม่เสถียร กรุณากดปุ่มด้านล่างเพื่อโหลดหน้าเว็บใหม่อีกครั้งครับ',
-          confirmButtonText: '<i class="fas fa-sync-alt"></i> โหลดหน้าเว็บใหม่',
-          confirmButtonColor: '#d35400',
-          allowOutsideClick: false,
-          allowEscapeKey: false
-        }).then((result) => {
-          if (result.isConfirmed) window.location.reload();
-        });
-      }
-    }, 12000);
+    // แปลงวันที่ (DD/MM/YYYY) และเวลา เป็นตัวเลข YYYYMMDDHHmmss (พ.ศ.)
+    function parseDateString(dateStr, timeStr = '00:00') {
+      try {
+        if (!dateStr || dateStr === '-') return 0;
+        const parts = String(dateStr).trim().split(' ');
+        const dmy = parts[0].split('/');
+        if (dmy.length !== 3) return 0;
 
-    window.onload = async function() {
+        let yr = parseInt(dmy[2], 10);
+        if (isNaN(yr)) return 0;
+        if (yr < 2500) yr += 543;
+        const mm = String(dmy[1]).padStart(2, '0');
+        const dd = String(dmy[0]).padStart(2, '0');
+
+        let hh = '00', min = '00', ss = '00';
+        const timeRaw = parts[1] ? parts[1] : timeStr;
+        if (timeRaw && timeRaw !== '-') {
+          const hm = String(timeRaw).split(':');
+          hh = String(hm[0] || '00').padStart(2, '0');
+          min = String(hm[1] || '00').padStart(2, '0');
+          ss = String(hm[2] || '00').padStart(2, '0');
+        }
+        return parseInt(`${yr}${mm}${dd}${hh}${min}${ss}`, 10) || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function getTodayIntBE() {
       const today = new Date();
-      const tomorrow = new Date();
-      tomorrow.setDate(today.getDate() + 1);
-      const dateInput = document.getElementById('deliver_date');
-      dateInput.min = formatLocalDateISO(today);
-      dateInput.value = formatLocalDateISO(tomorrow);
+      const yearBE = today.getFullYear() + 543;
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      return parseInt(`${yearBE}${month}${day}000000`, 10);
+    }
 
+    // ดึงเฉพาะออเดอร์ตั้งแต่วันนี้เป็นต้นไป (ใช้สำหรับแท็บยอดเตรียมสินค้า)
+    function getUpcomingOrders() {
+      const todayInt = getTodayIntBE();
+      return masterOrders.filter(row => {
+        const rowDateInt = parseDateString(row.deliverDate);
+        return rowDateInt >= todayInt || rowDateInt === 0;
+      });
+    }
+
+    // 🔒 เข้าสู่ระบบด้วย PIN
+    window.onload = requireLogin;
+
+    function requireLogin() {
+      Swal.fire({
+        title: '🔒 เข้าสู่ระบบผู้ดูแลร้าน',
+        input: 'password',
+        inputPlaceholder: 'ใส่ PIN เพื่อเข้าสู่ระบบ...',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        confirmButtonText: 'เข้าสู่ระบบ <i class="fas fa-sign-in-alt"></i>',
+        confirmButtonColor: '#d35400'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          verifyPin(result.value);
+        }
+      });
+    }
+
+    async function verifyPin(pin) {
+      Swal.fire({ title: 'กำลังตรวจสอบ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
-        await liff.init({ liffId: LIFF_ID, withLoginOnExternalBrowser: true });
-        if (!liff.isLoggedIn()) { liff.login(); return; }
-
-        lineProfile = await liff.getProfile();
-        document.getElementById('cust_lineid').value = lineProfile.displayName;
-        document.getElementById('line_uid').value = lineProfile.userId;
-
-        document.getElementById('greeting-name').innerHTML = `สวัสดีคุณ <span class="text-danger">${escHtml(lineProfile.displayName)}</span> 💖`;
-        document.getElementById('loading-text').innerText = "กำลังดึงข้อมูลร้านค้า...";
-
-        const res = await fetch(WEB_APP_URL, {
+        const response = await fetch(WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'getInitData', uid: lineProfile.userId })
+          body: JSON.stringify({ action: 'verifyPin', pin: pin })
         });
+        const res = await response.json();
 
-        const data = await res.json();
-        if (data.status === 'success') {
-          products = data.products || [];
-          minKhengRequired = parseInt(data.minKheng, 10) || 0;
-          renderProducts();
-
-          if (data.user && data.user.found) {
-            document.getElementById('cust_phone').value = data.user.phone || '';
-            document.getElementById('cust_name').value = data.user.name || '';
-            document.getElementById('cust_add').value = data.user.address || '';
-          } else {
-            document.getElementById('cust_name').value = lineProfile.displayName;
-          }
+        if (res.status === 'success') {
+          API_PIN = pin;
+          document.getElementById('main-ui').style.display = 'block';
+          Swal.close();
+          loadData();
+        } else {
+          Swal.fire({ icon: 'error', title: 'รหัสผิด!', text: res.message }).then(() => requireLogin());
         }
-
-        isDataLoaded = true;
-        clearTimeout(timeoutTimer);
-        document.getElementById('loading-screen').style.display = 'none';
-        document.getElementById('main-app').style.display = 'block';
-
       } catch (err) {
-        clearTimeout(timeoutTimer);
-        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง', 'error');
-      }
-    };
-
-    let phoneTimeout = null;
-    function handlePhoneInput(e) {
-      let val = e.target.value.replace(/\D/g, '').slice(0, 10);
-      let formatted = !val[3] ? val : val.slice(0, 3) + '-' + val.slice(3, 6) + (val[6] ? '-' + val.slice(6, 10) : '');
-      e.target.value = formatted;
-
-      if (val.length >= 10) {
-        clearTimeout(phoneTimeout);
-        phoneTimeout = setTimeout(() => { checkOldCustomerByPhone(val); }, 500);
+        Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อไม่ได้', 'error').then(() => requireLogin());
       }
     }
 
-    async function checkOldCustomerByPhone(phoneStr) {
+    // ----- ดึงข้อมูลออเดอร์ทั้งหมด -----
+    async function loadData() {
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '<tr><td colspan="11" class="text-center py-4"><div class="spinner-border text-warning"></div> กำลังโหลดข้อมูล...</td></tr>';
       try {
-        const res = await fetch(WEB_APP_URL, {
+        const response = await fetch(WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'checkPhone', phone: phoneStr })
+          body: JSON.stringify({ action: 'getDashboardData', pin: API_PIN })
         });
-        const data = await res.json();
+        const res = await response.json();
 
-        if (data.status === 'success' && data.user && data.user.found) {
-          document.getElementById('cust_name').value = data.user.name || '';
-          document.getElementById('cust_add').value = data.user.address || '';
-          Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'พบประวัติลูกค้าจากเบอร์โทร', showConfirmButton: false, timer: 2000 });
+        if (res.status === 'success') {
+          masterOrders = res.data || [];
+          applySortAndRender();
+          populateSumOrderDates();
+        } else {
+          tbody.innerHTML = `<tr><td colspan="11" class="text-center text-danger py-4 fw-bold">❌ Error: ${escHtml(res.message)}</td></tr>`;
         }
-      } catch (err) {}
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="11" class="text-center text-danger py-4 fw-bold">❌ ไม่สามารถเชื่อมต่อฐานข้อมูลได้</td></tr>';
+      }
     }
 
-    function renderProducts() {
-      let html = '';
-      products.forEach(p => {
-        if (p.isHidden) return;
-        const stockHtml = p.isOutOfStock
-          ? `<div class="bg-danger text-white text-center py-1 px-2 small fw-bold rounded mt-2">สินค้าหมดชั่วคราว</div>`
-          : `<div class="input-group input-group-sm mt-2" style="width: 140px;">
-               <button class="btn btn-outline-danger btn-qty" type="button" onclick="adjustQty('${escHtml(p.id)}', -1)">-</button>
-               <input type="number" inputmode="numeric" pattern="[0-9]*" class="form-control text-center fw-bold qty-input" id="${escHtml(p.id)}" name="${escHtml(p.id)}" value="0" min="0" oninput="updateCart()">
-               <button class="btn btn-outline-success btn-qty" type="button" onclick="adjustQty('${escHtml(p.id)}', 1)">+</button>
-             </div>`;
-        html += `<div class="list-group-item p-3">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <h6 class="fw-bold text-dark mb-1">${escHtml(p.name)}</h6>
-              <div class="text-danger fw-bold">${Number(p.price).toLocaleString()} ฿ <small class="text-muted fw-normal">/${escHtml(p.unit)}</small></div>
-            </div>
-            ${stockHtml}
-          </div>
-        </div>`;
-      });
-      document.getElementById('product-list').innerHTML = html;
+    // สลับโหมดดูออเดอร์ย้อนหลัง / ปัจจุบัน
+    function toggleFilterMode() {
+      const btnFilter = document.getElementById('btn-filter');
+      const tableHeading = document.getElementById('table-heading');
+
+      if (currentFilterMode === 'upcoming') {
+        currentFilterMode = 'past';
+        if (btnFilter) {
+          btnFilter.innerHTML = '<i class="fas fa-truck"></i> ดูคิวจัดส่งปัจจุบัน';
+          btnFilter.classList.replace('btn-outline-secondary', 'btn-outline-danger');
+        }
+        if (tableHeading) {
+          tableHeading.innerHTML = '<i class="fas fa-history text-danger"></i> ประวัติออเดอร์ย้อนหลัง (ก่อนวันนี้)';
+        }
+      } else {
+        currentFilterMode = 'upcoming';
+        if (btnFilter) {
+          btnFilter.innerHTML = '<i class="fas fa-history"></i> ดูออเดอร์ย้อนหลัง';
+          btnFilter.classList.replace('btn-outline-danger', 'btn-outline-secondary');
+        }
+        if (tableHeading) {
+          tableHeading.innerHTML = '<i class="fas fa-list text-warning"></i> ออเดอร์ที่ต้องจัดส่ง (ตั้งแต่วันนี้)';
+        }
+      }
+      applySortAndRender();
     }
 
-    function adjustQty(id, change) {
-      const input = document.getElementById(id);
-      if (!input) return;
-      let newQty = (parseInt(input.value, 10) || 0) + change;
-      if (newQty < 0) newQty = 0;
-      input.value = newQty;
-      updateCart();
+    // สลับโหมดจัดเรียง
+    function toggleSortMode() {
+      const btnSort = document.getElementById('btn-sort');
+      if (currentSortMode === 'deliver') {
+        currentSortMode = 'order';
+        if (btnSort) {
+          btnSort.innerHTML = '<i class="fas fa-calendar-day"></i> เรียงจากวันจัดส่ง';
+          btnSort.classList.replace('btn-outline-primary', 'btn-outline-success');
+        }
+      } else {
+        currentSortMode = 'deliver';
+        if (btnSort) {
+          btnSort.innerHTML = '<i class="fas fa-sort-amount-down"></i> เรียงจากเวลาสั่งซื้อ';
+          btnSort.classList.replace('btn-outline-success', 'btn-outline-primary');
+        }
+      }
+      applySortAndRender();
     }
 
-    function updateCart() {
-      let itemTotal = 0;
-      let totalWeight = 0;
-      let totalKheng = 0;
-      let shippingCost = 0;
-      let hasNonEmsItem = false;
-
-      const methodEl = document.getElementById('deliver_method');
-      const method = methodEl.value;
-
-      products.forEach(p => {
-        if (p.isHidden || p.isOutOfStock) return;
-        const inputEl = document.getElementById(p.id);
-        if (!inputEl) return;
-
-        let qty = parseInt(inputEl.value, 10) || 0;
-        if (qty < 0) {
-          qty = 0;
-          inputEl.value = 0;
-        }
-
-        if (qty > 0) {
-          itemTotal += qty * p.price;
-          if (p.isEms) {
-            totalWeight += qty * p.weight;
-          } else {
-            hasNonEmsItem = true;
-          }
-          if (p.id === 'qty_plain' || p.id === 'qty_coco') totalKheng += qty;
-        }
-      });
-
-      // ดักจับกรณีเลือก EMS แต่มีข้าวต้มมัดหรือบะจ่าง
-      if (method === 'EMS' && hasNonEmsItem) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'ไม่สามารถส่ง EMS ได้',
-          text: 'ข้าวต้มมัดและบะจ่าง ไม่รับจัดส่งทางไปรษณีย์ครับ',
-          confirmButtonColor: '#d35400'
-        });
-        methodEl.value = "รับเองหน้าร้าน";
-        updateCart();
+    // คัดกรองและจัดเรียงตารางหลัก
+    function applySortAndRender() {
+      if (!masterOrders || masterOrders.length === 0) {
+        renderTable([]);
         return;
       }
 
-      document.getElementById('slip_weight').innerText = (totalWeight / 1000).toFixed(2);
-      const riderBox = document.getElementById('rider_shipping_box');
-      const riderFeeInput = document.getElementById('rider_shipping_fee');
+      const todayInt = getTodayIntBE();
 
-      if (method === 'EMS') {
-        riderBox.style.display = 'none';
-        if (totalWeight > 0) {
-          const boxCost = totalWeight <= 3000 ? 10 : 20;
-          let emsCost = 0;
-          if (totalWeight <= 1000) emsCost = 67;
-          else if (totalWeight <= 1500) emsCost = 82;
-          else if (totalWeight <= 2000) emsCost = 97;
-          else if (totalWeight <= 2500) emsCost = 105;
-          else if (totalWeight <= 3000) emsCost = 122;
-          else if (totalWeight <= 4000) emsCost = 145;
-          else if (totalWeight <= 5000) emsCost = 160;
-          else if (totalWeight <= 6000) emsCost = 185;
-          else if (totalWeight <= 7000) emsCost = 210;
-          else if (totalWeight <= 8000) emsCost = 245;
-          else emsCost = 300;
-          shippingCost = boxCost + emsCost;
+      let filteredData = masterOrders.filter(row => {
+        const rowDateInt = parseDateString(row.deliverDate);
+        if (currentFilterMode === 'past') {
+          return rowDateInt < todayInt && rowDateInt > 0;
+        } else {
+          return rowDateInt >= todayInt || rowDateInt === 0;
         }
-      } else if (method === RIDER_METHOD_VALUE) {
-        riderBox.style.display = 'block';
-        let fee = parseInt(riderFeeInput.value, 10);
-        if (!isNaN(fee) && fee < 0) {
-          fee = 0;
-          riderFeeInput.value = 0;
-        }
-        shippingCost = isNaN(fee) ? 0 : fee;
+      });
+
+      if (currentSortMode === 'order') {
+        filteredData.sort((a, b) => parseDateString(b.orderTime) - parseDateString(a.orderTime));
       } else {
-        riderBox.style.display = 'none';
-        shippingCost = 0;
+        if (currentFilterMode === 'past') {
+          filteredData.sort((a, b) => parseDateString(b.deliverDate, b.deliverTime) - parseDateString(a.deliverDate, a.deliverTime));
+        } else {
+          filteredData.sort((a, b) => parseDateString(a.deliverDate, a.deliverTime) - parseDateString(b.deliverDate, b.deliverTime));
+        }
       }
 
-      const grandTotal = itemTotal + shippingCost;
-      document.getElementById('display_total').innerText = grandTotal.toLocaleString();
-      document.getElementById('total_price_hidden').value = grandTotal;
-      document.getElementById('shipping_hidden').value = shippingCost;
-      document.getElementById('shipping-note').innerText = shippingCost > 0 ? `(รวมค่าส่ง ${shippingCost.toLocaleString()} ฿)` : '';
+      renderTable(filteredData);
+    }
 
-      // ตรวจสอบเงื่อนไขขั้นต่ำขนมเข่งแบบ Inline
-      const khengWarning = document.getElementById('kheng-warning');
-      const isKhengBelowMin = minKhengRequired > 0 && totalKheng > 0 && totalKheng < minKhengRequired;
-      if (isKhengBelowMin) {
-        const remain = minKhengRequired - totalKheng;
-        khengWarning.innerHTML = `<i class="fas fa-exclamation-triangle me-1"></i> ขนมเข่งต้องสั่งรวมกันขั้นต่ำ ${minKhengRequired} คู่ขึ้นไป (ยังขาดอีก ${remain} คู่)`;
-        khengWarning.style.display = 'block';
+    function renderTable(data) {
+      globalOrders = data;
+      let html = '';
+
+      if (data.length === 0) {
+        const emptyMessage = currentFilterMode === 'past'
+          ? '<i class="fas fa-history text-muted fs-3 mb-2 d-block"></i> ไม่มีประวัติออเดอร์ย้อนหลัง'
+          : '<i class="fas fa-box-open text-muted fs-3 mb-2 d-block"></i> ไม่มีออเดอร์ค้างส่ง';
+        html = `<tr><td colspan="11" class="text-center text-muted py-5">${emptyMessage}</td></tr>`;
       } else {
-        khengWarning.style.display = 'none';
+        data.forEach((row, index) => {
+          const isConfirmed = String(row.isPaid).toUpperCase() === "TRUE" || String(row.payment).includes('ยืนยันรับยอด');
+          const paidIcon = isConfirmed
+            ? '<i class="fas fa-check-circle text-success fs-4"></i>'
+            : `<button class="btn btn-success btn-sm rounded-pill fw-bold shadow-sm px-3" onclick="confirmPayment(${index})"><i class="fas fa-check"></i> ยืนยัน</button>`;
+          const statusClass = isConfirmed ? 'status-paid' : 'status-wait';
+
+          html += `<tr>
+            <td class="small text-muted" style="white-space: nowrap;">${escHtml(row.orderTime)}</td>
+            <td class="fw-bold text-primary">${escHtml(row.deliverDate)}</td>
+            <td class="fw-bold">${escHtml(row.deliverTime)}</td>
+            <td>${escHtml(row.lineId || '-')}</td>
+            <td>${escHtml(row.custName)}</td>
+            <td>${escHtml(row.phone)}</td>
+            <td><span class="badge bg-secondary">${escHtml(row.deliverBy)}</span></td>
+            <td class="${statusClass}">${escHtml(row.payment)}</td>
+            <td class="text-center">${paidIcon}</td>
+            <td class="small text-danger">${escHtml(row.reconfirmStatus)}</td>
+            <td class="text-center">
+              <div class="btn-group">
+                <button class="btn btn-outline-primary btn-sm shadow-sm" onclick="openDetail(${index})" title="ดูรายละเอียด"><i class="fas fa-search"></i></button>
+                <button class="btn btn-outline-info btn-sm shadow-sm" onclick="openEditModal(${index})" title="แก้ไขข้อมูล"><i class="fas fa-edit"></i></button>
+              </div>
+            </td>
+          </tr>`;
+        });
+      }
+      document.getElementById('table-body').innerHTML = html;
+    }
+
+    // ----- การแก้ไขออเดอร์และลบออเดอร์ -----
+    function openEditModal(index) {
+      const order = globalOrders[index];
+      editingOrderIndex = index;
+      document.getElementById('edit_custName').value = order.custName || '';
+      document.getElementById('edit_phone').value = order.phone || '';
+      document.getElementById('edit_custAdd').value = order.custAdd || '';
+      document.getElementById('edit_deliverDate').value = order.deliverDate || '';
+      document.getElementById('edit_deliverTime').value = order.deliverTime || '';
+      document.getElementById('edit_deliverBy').value = order.deliverBy || '';
+      document.getElementById('edit_payment').value = order.payment || '';
+      document.getElementById('edit_note').value = order.note || '';
+      for (let i = 0; i < 6; i++) {
+        document.getElementById(`edit_item_${i}`).value = order.items[i] || 0;
+      }
+      document.getElementById('edit_shipping').value = order.shipping || 0;
+      editModal.show();
+    }
+
+    async function saveEditOrder() {
+      const order = globalOrders[editingOrderIndex];
+      const payload = {
+        action: 'editOrder',
+        pin: API_PIN,
+        rowIndex: order.rowIndex,
+        oldPhone: order.phone,
+        phone: document.getElementById('edit_phone').value,
+        custName: document.getElementById('edit_custName').value,
+        custAdd: document.getElementById('edit_custAdd').value,
+        deliverDate: document.getElementById('edit_deliverDate').value,
+        deliverTime: document.getElementById('edit_deliverTime').value,
+        deliverBy: document.getElementById('edit_deliverBy').value,
+        payment: document.getElementById('edit_payment').value,
+        shipping: document.getElementById('edit_shipping').value,
+        note: document.getElementById('edit_note').value,
+        items: []
+      };
+      for (let i = 0; i < 6; i++) {
+        payload.items.push(document.getElementById(`edit_item_${i}`).value || 0);
       }
 
-      const btn = document.getElementById('btn-submit');
-      if (itemTotal === 0 || isKhengBelowMin) {
-        btn.disabled = true;
-      } else if (method === RIDER_METHOD_VALUE && riderFeeInput.value.trim() === "") {
-        btn.disabled = true;
-      } else {
-        btn.disabled = false;
+      Swal.fire({ title: 'กำลังอัปเดตข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const res = await response.json();
+        if (res.status === 'success') {
+          Swal.fire('สำเร็จ!', 'อัปเดตข้อมูลเรียบร้อยแล้ว', 'success');
+          editModal.hide();
+          loadData();
+        } else {
+          Swal.fire('ข้อผิดพลาด', res.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
       }
     }
 
-    async function submitForm(e) {
-      e.preventDefault();
-      if (isSubmitting) return;
-
-      const formObj = Object.fromEntries(new FormData(document.getElementById('orderForm')).entries());
-      if (parseInt(formObj.total_price_hidden, 10) <= 0) return;
-
-      const shippingVal = parseInt(formObj.shipping_hidden, 10) || 0;
-      const shippingDetailHtml = shippingVal > 0
-        ? `<div class="small text-muted mb-1">(รวมค่าจัดส่ง/ค่ากล่อง ${shippingVal.toLocaleString()} บาท)</div>`
-        : '';
+    async function deleteOrder() {
+      const order = globalOrders[editingOrderIndex];
 
       const confirmResult = await Swal.fire({
-        title: 'ยืนยันคำสั่งซื้อ?',
-        html: `ยอดชำระสุทธิของคุณคือ <b class="text-danger fs-4">${Number(formObj.total_price_hidden).toLocaleString()} บาท</b>${shippingDetailHtml}<span style="font-size:0.9em; color:#666;">(ตรวจสอบรายการให้ถูกต้องก่อนกดยืนยัน)</span>`,
-        icon: 'question',
+        title: 'ยืนยันการลบออเดอร์?',
+        html: `คุณกำลังจะลบออเดอร์ของ <b>คุณ ${escHtml(order.custName)}</b><br><small class="text-danger">⚠️ เมื่อลบแล้วจะไม่สามารถกู้คืนข้อมูลได้!</small>`,
+        icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#28a745',
-        cancelButtonColor: '#dc3545',
-        confirmButtonText: '<i class="fas fa-check-circle"></i> ยืนยันสั่งซื้อ',
+        confirmButtonColor: '#dc3545',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: '<i class="fas fa-trash"></i> ใช่, ลบทิ้งเลย',
         cancelButtonText: 'ยกเลิก'
       });
 
-      if (!confirmResult.isConfirmed) return;
+      if (confirmResult.isConfirmed) {
+        Swal.fire({ title: 'กำลังลบข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        try {
+          const response = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'deleteOrder', pin: API_PIN, rowIndex: order.rowIndex })
+          });
+          const res = await response.json();
 
-      isSubmitting = true;
-      const btnSubmit = document.getElementById('btn-submit');
-      btnSubmit.disabled = true;
+          if (res.status === 'success') {
+            Swal.fire({ icon: 'success', title: 'ลบสำเร็จ!', text: 'ออเดอร์ถูกลบออกจากระบบแล้ว', timer: 1500, showConfirmButton: false });
+            editModal.hide();
+            loadData();
+          } else {
+            Swal.fire('ข้อผิดพลาด', res.message, 'error');
+          }
+        } catch (err) {
+          Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+        }
+      }
+    }
 
-      Swal.fire({
-        title: 'กำลังส่งออเดอร์...',
-        text: 'กรุณารอสักครู่ ระบบกำลังบันทึกข้อมูลครับ',
-        allowOutsideClick: false,
-        didOpen: () => { Swal.showLoading(); }
+    // ----- รายละเอียดคำสั่งซื้อ / บันทึก Note / ส่งบิลใหม่ / พิมพ์ -----
+    function openDetail(index) {
+      const order = globalOrders[index];
+      const products = ['เทียนเค็ม', 'เทียนหวาน', 'เข่งธรรมดา', 'เข่งมะพร้าว', 'ข้าวต้มมัด', 'บะจ่าง'];
+      const units = ['ลูก', 'ลูก', 'คู่', 'คู่', 'มัด', 'ลูก'];
+      let itemsHtml = '';
+      order.items.forEach((qty, i) => {
+        const q = toNum(qty);
+        if (q > 0) {
+          itemsHtml += `<div class="d-flex justify-content-between border-bottom py-1"><span>${products[i]}</span> <strong>${q.toLocaleString()} ${units[i]}</strong></div>`;
+        }
       });
 
+      const orderIdBadge = order.orderId
+        ? `<p class="mb-1"><strong>เลขที่บิล:</strong> <span class="badge bg-info text-dark">${escHtml(order.orderId)}</span></p>`
+        : '';
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h6 class="fw-bold text-primary border-bottom pb-2"><i class="fas fa-user"></i> ข้อมูลลูกค้า</h6>
+            <div class="small">
+              ${orderIdBadge}
+              <p class="mb-1"><strong>ชื่อ:</strong> ${escHtml(order.custName)}</p>
+              <p class="mb-1"><strong>เบอร์:</strong> ${escHtml(order.phone)}</p>
+              <p class="mb-1"><strong>LINE:</strong> ${escHtml(order.lineId || '-')}</p>
+              <p class="mb-1"><strong>ที่อยู่:</strong> <br><span class="text-muted">${escHtml(order.custAdd || '-').replace(/\n/g, '<br>')}</span></p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold text-primary border-bottom pb-2"><i class="fas fa-truck"></i> ข้อมูลจัดส่ง</h6>
+            <div class="small">
+              <p class="mb-1"><strong>ส่งโดย:</strong> ${escHtml(order.deliverBy)}</p>
+              <p class="mb-1 text-danger"><strong>วันรับของ:</strong> ${escHtml(order.deliverDate)} ${escHtml(order.deliverTime)}</p>
+              <div class="mt-2 p-2 bg-light border border-danger rounded">
+                <label class="form-label mb-1 fw-bold text-danger" style="font-size: 0.9em;"><i class="fas fa-edit"></i> Note ถึงลูกค้า (จะถูกพิมพ์ลงในบิล)</label>
+                <div class="input-group input-group-sm">
+                  <textarea id="admin_note_input" class="form-control" rows="2" placeholder="พิมพ์ข้อความถึงลูกค้า...">${escHtml(order.note || '')}</textarea>
+                  <button class="btn btn-outline-danger" type="button" onclick="saveNoteOnly(${order.rowIndex}, this)" title="บันทึก Note เฉยๆ (ไม่ส่ง LINE)"><i class="fas fa-save"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 mt-3">
+            <div class="bg-white p-3 rounded border">
+              <h6 class="fw-bold text-dark"><i class="fas fa-shopping-bag"></i> รายการสินค้า</h6>
+              ${itemsHtml || '<div class="text-muted small py-1">- ไม่มีรายการสินค้า -</div>'}
+              <div class="d-flex justify-content-between border-bottom py-1 text-secondary"><span>ค่าจัดส่ง</span> <strong>${toNum(order.shipping).toLocaleString()} ฿</strong></div>
+              <div class="d-flex justify-content-between pt-2 mt-1 fs-5 text-danger"><strong>ยอดสุทธิ</strong> <strong>${toNum(order.total).toLocaleString()} บาท</strong></div>
+            </div>
+          </div>
+        </div>`;
+
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      const btnPrint = document.getElementById('btn-print');
+      if (isMobile) {
+        btnPrint.disabled = true;
+        btnPrint.innerHTML = '<i class="fas fa-print"></i> พิมพ์ใบสั่งซื้อ (ใช้ PC)';
+        btnPrint.onclick = null;
+      } else {
+        btnPrint.disabled = false;
+        btnPrint.innerHTML = '<i class="fas fa-print"></i> พิมพ์ใบสั่งซื้อ';
+        btnPrint.onclick = () => printOrder(index);
+      }
+
+      document.getElementById('btn-reconfirm').onclick = () => sendReconfirm(order.rowIndex);
+      detailModal.show();
+    }
+
+    async function saveNoteOnly(rowIndex, btn) {
+      const adminNote = document.getElementById('admin_note_input').value;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+      btn.disabled = true;
       try {
-        const res = await fetch(WEB_APP_URL, {
+        const response = await fetch(WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'submitOrder', form: formObj })
+          body: JSON.stringify({ action: 'updateNote', pin: API_PIN, rowIndex: rowIndex, adminNote: adminNote })
         });
-        const result = await res.json();
-
-        if (result.status === 'success') {
-          const billMsg = result.orderId ? `เลขที่บิล ${result.orderId}\n` : '';
-          Swal.fire({
-            icon: 'success',
-            title: 'ส่งออเดอร์เรียบร้อย!',
-            text: `${billMsg}ใบเสร็จถูกส่งไปที่แชท LINE ของคุณแล้วครับ`,
-            confirmButtonText: 'ปิดหน้าต่าง',
-            confirmButtonColor: '#28a745'
-          }).then(() => {
-            if (liff.isInClient()) {
-              liff.closeWindow();
-            } else {
-              window.location.reload();
-            }
-          });
+        const res = await response.json();
+        if (res.status === 'success') {
+          const gIdx = globalOrders.findIndex(o => o.rowIndex === rowIndex);
+          if (gIdx > -1) globalOrders[gIdx].note = adminNote;
+          const mIdx = masterOrders.findIndex(o => o.rowIndex === rowIndex);
+          if (mIdx > -1) masterOrders[mIdx].note = adminNote;
+          Swal.fire({ title: 'บันทึก Note สำเร็จ!', icon: 'success', timer: 1200, showConfirmButton: false });
         } else {
-          isSubmitting = false;
-          updateCart();
-          Swal.fire('ข้อผิดพลาด', result.message, 'error');
+          Swal.fire('ข้อผิดพลาด', res.message, 'error');
         }
       } catch (err) {
-        isSubmitting = false;
-        updateCart();
-        Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'error');
+        Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้', 'error');
       }
+      btn.innerHTML = originalHtml;
+      btn.disabled = false;
+    }
+
+    async function sendReconfirm(rowIndex) {
+      const adminNote = document.getElementById('admin_note_input').value;
+      const confirmResult = await Swal.fire({
+        title: 'ยืนยันการส่งบิลใหม่?',
+        text: "ระบบจะส่งใบเสร็จเข้า LINE ลูกค้าอีกครั้ง",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#0288d1',
+        confirmButtonText: 'ใช่, ส่งเลย!',
+        cancelButtonText: 'ยกเลิก'
+      });
+      if (confirmResult.isConfirmed) {
+        Swal.fire({ title: 'กำลังส่ง...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        try {
+          const response = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'reconfirmOrder', pin: API_PIN, rowIndex: rowIndex, adminNote: adminNote })
+          });
+          const res = await response.json();
+          if (res.status === 'success') {
+            Swal.fire('สำเร็จ!', 'ส่งใบเสร็จเรียบร้อยแล้ว', 'success');
+            detailModal.hide();
+            loadData();
+          } else {
+            Swal.fire('ข้อผิดพลาด', res.message, 'error');
+          }
+        } catch (err) {
+          Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+        }
+      }
+    }
+
+    async function printOrder(index) {
+      const orderData = globalOrders[index];
+      detailModal.hide();
+      const printWin = window.open('', '_blank');
+      if (!printWin) {
+        Swal.fire('ข้อผิดพลาด', 'เบราว์เซอร์บล็อกหน้าต่าง Pop-up', 'error');
+        return;
+      }
+      printWin.document.write('<h3 style="font-family:sans-serif; text-align:center; padding-top:50px; color:#555;">🖨️ กำลังสร้างใบเตรียมสินค้า...</h3>');
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getPrintHtml', pin: API_PIN, rowIndex: orderData.rowIndex })
+        });
+        const res = await response.json();
+        if (res.status === 'success') {
+          printWin.document.open();
+          printWin.document.write(res.html);
+          printWin.document.close();
+        } else {
+          printWin.close();
+          Swal.fire('ข้อผิดพลาด', res.message, 'error');
+        }
+      } catch (err) {
+        printWin.close();
+        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+      }
+    }
+
+    // ----- ส่วนของยอดเตรียมสินค้า (ดึงจากคิวตั้งแต่วันนี้เสมอ) -----
+    function populateSumOrderDates() {
+      const dateSelect = document.getElementById('sumorderDateSelect');
+      const upcoming = getUpcomingOrders();
+      const uniqueDates = [...new Set(upcoming.map(o => o.deliverDate).filter(Boolean))]
+        .sort((a, b) => parseDateString(a) - parseDateString(b));
+
+      if (uniqueDates.length === 0) {
+        dateSelect.innerHTML = '<option value="">ไม่มีออเดอร์</option>';
+        renderSumOrderTable();
+        return;
+      }
+      const prevValue = dateSelect.value;
+      dateSelect.innerHTML = uniqueDates.map(d => `<option value="${escHtml(d)}">${escHtml(d)}</option>`).join('');
+      if (uniqueDates.includes(prevValue)) dateSelect.value = prevValue;
+      renderSumOrderTable();
+    }
+
+    function renderSumOrderTable() {
+      const selectedDate = document.getElementById('sumorderDateSelect').value;
+      const tbody = document.getElementById('sumorder-body');
+      if (!selectedDate) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">ไม่มีข้อมูลของวันนี้</td></tr>';
+        return;
+      }
+      const ordersOnDate = getUpcomingOrders().filter(o => o.deliverDate === selectedDate);
+      const summaryByTime = {};
+
+      ordersOnDate.forEach(o => {
+        const time = o.deliverTime || 'ไม่ระบุ';
+        const rawMethod = String(o.deliverBy || '').toLowerCase();
+        let category = 'รับหน้าร้าน';
+        if (rawMethod.includes('ems') || rawMethod.includes('ไปรษณีย์')) {
+          category = 'EMS';
+        } else if (rawMethod.includes('lineman') || rawMethod.includes('grab') || rawMethod.includes('lalamove') || rawMethod.includes('rider') || rawMethod.includes('raider')) {
+          category = 'Rider';
+        }
+        if (!summaryByTime[time]) summaryByTime[time] = {};
+        if (!summaryByTime[time][category]) summaryByTime[time][category] = [0, 0, 0, 0, 0, 0];
+        for (let i = 0; i < 6; i++) {
+          summaryByTime[time][category][i] += toNum(o.items[i]);
+        }
+      });
+
+      const sortedTimes = Object.keys(summaryByTime).sort();
+      let html = '';
+      const dailyTotal = [0, 0, 0, 0, 0, 0];
+      const catOrder = ['รับหน้าร้าน', 'Rider', 'EMS'];
+      const catBadges = {
+        'รับหน้าร้าน': '<span class="badge bg-success"><i class="fas fa-store"></i> หน้าร้าน</span>',
+        'Rider': '<span class="badge bg-primary"><i class="fas fa-motorcycle"></i> Rider</span>',
+        'EMS': '<span class="badge bg-danger"><i class="fas fa-box"></i> EMS</span>'
+      };
+
+      sortedTimes.forEach(time => {
+        const catsInTime = Object.keys(summaryByTime[time]).sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b));
+        catsInTime.forEach((cat, index) => {
+          const qtys = summaryByTime[time][cat];
+          const timeRowspan = (index === 0)
+            ? `<td class="fw-bold text-primary align-middle fs-5" rowspan="${catsInTime.length}">${escHtml(time)}</td>`
+            : '';
+          html += `<tr>${timeRowspan}<td class="fw-bold align-middle">${catBadges[cat]}</td>
+            <td class="align-middle">${qtys[0] > 0 ? qtys[0].toLocaleString() : '-'}</td>
+            <td class="align-middle">${qtys[1] > 0 ? qtys[1].toLocaleString() : '-'}</td>
+            <td class="align-middle">${qtys[2] > 0 ? qtys[2].toLocaleString() : '-'}</td>
+            <td class="align-middle">${qtys[3] > 0 ? qtys[3].toLocaleString() : '-'}</td>
+            <td class="align-middle">${qtys[4] > 0 ? qtys[4].toLocaleString() : '-'}</td>
+            <td class="align-middle">${qtys[5] > 0 ? qtys[5].toLocaleString() : '-'}</td>
+          </tr>`;
+          for (let k = 0; k < 6; k++) dailyTotal[k] += qtys[k];
+        });
+      });
+
+      html += `<tr class="table-warning border-dark fs-5">
+        <td colspan="2" class="text-danger fw-bold">รวมทั้งวัน</td>
+        <td class="text-danger fw-bold">${dailyTotal[0].toLocaleString()}</td>
+        <td class="text-danger fw-bold">${dailyTotal[1].toLocaleString()}</td>
+        <td class="text-danger fw-bold">${dailyTotal[2].toLocaleString()}</td>
+        <td class="text-danger fw-bold">${dailyTotal[3].toLocaleString()}</td>
+        <td class="text-danger fw-bold">${dailyTotal[4].toLocaleString()}</td>
+        <td class="text-danger fw-bold">${dailyTotal[5].toLocaleString()}</td>
+      </tr>`;
+      tbody.innerHTML = html;
+    }
+
+    function printSumOrder() {
+      const selectedDate = document.getElementById('sumorderDateSelect').value;
+      if (!selectedDate) return;
+      const printWin = window.open('', '_blank');
+      if (!printWin) {
+        Swal.fire('ข้อผิดพลาด', 'เบราว์เซอร์บล็อกหน้าต่าง Pop-up', 'error');
+        return;
+      }
+      const tableHtml = document.getElementById('sumorder-table-container').innerHTML;
+      const finalHtml = `<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>ยอดเตรียมสินค้า - ${escHtml(selectedDate)}</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"><style>body { font-family: 'Sarabun', sans-serif; padding: 20px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: center; } th, td { border: 1px solid #000; padding: 8px; } th { background-color: #f2f2f2; font-weight: bold; } h2 { text-align: center; } .text-danger { color: #d32f2f; font-weight: bold;} .table-warning { background-color: #fff3cd !important; } .badge { padding: 5px 10px; border-radius: 5px; font-size: 14px; display: inline-block; } .bg-success { background-color: #198754 !important; color: #fff !important; } .bg-primary { background-color: #0d6efd !important; color: #fff !important; } .bg-danger { background-color: #dc3545 !important; color: #fff !important; }</style></head><body><h2>ใบสรุปยอดเตรียมสินค้า วันที่ ${escHtml(selectedDate)}</h2>${tableHtml}<script>setTimeout(function(){ window.print(); window.close(); }, 800);<\/script></body></html>`;
+      printWin.document.open();
+      printWin.document.write(finalHtml);
+      printWin.document.close();
+    }
+
+    // ----- ส่วนของการตั้งค่าสินค้า -----
+    async function loadSettings() {
+      const tbody = document.getElementById('settings-body');
+      tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4"><div class="spinner-border text-primary"></div> กำลังโหลดข้อมูล...</td></tr>';
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getProducts', pin: API_PIN })
+        });
+        const res = await response.json();
+        if (res.status === 'success') {
+          currentProducts = res.data || [];
+          document.getElementById('setting_minkheng').value = res.minKheng || 0;
+          renderSettingsTable();
+        } else {
+          tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-4 fw-bold">❌ Error: ${escHtml(res.message)}</td></tr>`;
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-danger py-4 fw-bold">❌ การเชื่อมต่อผิดพลาด</td></tr>';
+      }
+    }
+
+    async function saveSettings() {
+      Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      currentProducts.forEach((p, index) => {
+        p.price = parseFloat(document.getElementById(`price_${index}`).value) || 0;
+        p.isOutOfStock = document.getElementById(`stock_${index}`).checked;
+        p.isHidden = document.getElementById(`hidden_${index}`).checked;
+      });
+      const minKhengValue = document.getElementById('setting_minkheng').value;
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveProducts', pin: API_PIN, products: currentProducts, minKheng: minKhengValue })
+        });
+        const res = await response.json();
+        if (res.status === 'success') Swal.fire('สำเร็จ!', 'บันทึกการตั้งค่าเรียบร้อยแล้ว', 'success');
+        else Swal.fire('ข้อผิดพลาด', res.message, 'error');
+      } catch (err) {
+        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถบันทึกได้ กรุณาลองใหม่', 'error');
+      }
+    }
+
+    function renderSettingsTable() {
+      let html = '';
+      currentProducts.forEach((p, index) => {
+        const checkedStock = p.isOutOfStock ? 'checked' : '';
+        const checkedHidden = p.isHidden ? 'checked' : '';
+        html += `<tr>
+          <td class="fw-bold">${escHtml(p.name)} <span class="badge bg-secondary ms-1">${escHtml(p.unit)}</span></td>
+          <td><input type="number" inputmode="decimal" class="form-control text-center fw-bold text-danger" id="price_${index}" value="${p.price}"></td>
+          <td class="text-center"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input" type="checkbox" id="stock_${index}" ${checkedStock} style="transform: scale(1.3);"></div></td>
+          <td class="text-center"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input" type="checkbox" id="hidden_${index}" ${checkedHidden} style="transform: scale(1.3);"></div></td>
+        </tr>`;
+      });
+      document.getElementById('settings-body').innerHTML = html;
+    }
+
+    // ----- ยืนยันรับยอดเงิน -----
+    async function confirmPayment(index) {
+      const order = globalOrders[index];
+      const confirmResult = await Swal.fire({
+        title: 'ยืนยันรับยอดเงิน?',
+        html: `ต้องการยืนยันรับยอด <b>${toNum(order.total).toLocaleString()} บาท</b><br>จากคุณ ${escHtml(order.custName)} ใช่หรือไม่?<br><small class="text-danger mt-2">(ระบบจะอัปเดตตาราง และส่ง LINE แจ้งลูกค้าทันที)</small>`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#28a745',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: '<i class="fas fa-check-circle"></i> ยืนยันรับยอดเลย',
+        cancelButtonText: 'ยกเลิก'
+      });
+
+      if (confirmResult.isConfirmed) {
+        Swal.fire({ title: 'กำลังอัปเดตข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        try {
+          const response = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'confirmPayment', pin: API_PIN, rowIndex: order.rowIndex })
+          });
+          const res = await response.json();
+
+          if (res.status === 'success') {
+            Swal.fire({ icon: 'success', title: 'สำเร็จ!', text: 'ยืนยันรับยอดและแจ้งลูกค้าเรียบร้อยแล้ว', timer: 2000, showConfirmButton: false });
+            loadData();
+          } else {
+            Swal.fire('ข้อผิดพลาด', res.message, 'error');
+          }
+        } catch (err) {
+          Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+        }
+      }
+    }
+
+    // ----- สรุปยอดขายประจำเดือน และ รายวัน -----
+    async function loadMonthlySummary() {
+      const tbody = document.getElementById('monthly-summary-body');
+      tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4"><div class="spinner-border text-primary"></div> กำลังดึงข้อมูลยอดขาย...</td></tr>';
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getMonthlySummary', pin: API_PIN })
+        });
+        const res = await response.json();
+
+        if (res.status === 'success') {
+          monthlySummaryData = res.data || [];
+          renderMonthlySummary(monthlySummaryData);
+        } else {
+          tbody.innerHTML = `<tr><td colspan="9" class="text-center text-danger py-4 fw-bold">❌ Error: ${escHtml(res.message)}</td></tr>`;
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center text-danger py-4 fw-bold">❌ ไม่สามารถเชื่อมต่อฐานข้อมูลได้</td></tr>';
+      }
+    }
+
+    function renderMonthlySummary(data) {
+      const tbody = document.getElementById('monthly-summary-body');
+      if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">ยังไม่มีข้อมูลยอดขายที่ยืนยันแล้ว</td></tr>';
+        return;
+      }
+
+      let html = '';
+      const monthNames = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+
+      data.forEach((row, index) => {
+        const parts = row.label.split('/');
+        const mIndex = parseInt(parts[0], 10) - 1;
+        const mName = (mIndex >= 0 && mIndex < 12) ? monthNames[mIndex] : parts[0];
+        const displayMonth = `${mName} ${parts[1]}`;
+
+        html += `<tr style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.backgroundColor='#e8f4fd'" onmouseout="this.style.backgroundColor=''" onclick="viewDailySummary(${index})" title="คลิกเพื่อดูยอดขายรายวันของเดือนนี้">
+          <td class="fw-bold text-primary fs-6"><i class="fas fa-hand-pointer text-muted small me-2"></i> ${escHtml(displayMonth)}</td>
+          <td class="fw-bold text-secondary">${toNum(row.totalOrders).toLocaleString()} <small>บิล</small></td>
+          <td class="fw-bold text-success fs-5">${toNum(row.totalSales).toLocaleString()}</td>
+          <td>${toNum(row.items[0]).toLocaleString()}</td>
+          <td>${toNum(row.items[1]).toLocaleString()}</td>
+          <td>${toNum(row.items[2]).toLocaleString()}</td>
+          <td>${toNum(row.items[3]).toLocaleString()}</td>
+          <td>${toNum(row.items[4]).toLocaleString()}</td>
+          <td>${toNum(row.items[5]).toLocaleString()}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function viewDailySummary(index) {
+      const monthData = monthlySummaryData[index];
+      const monthNames = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+      const parts = monthData.label.split('/');
+      const mName = monthNames[parseInt(parts[0], 10) - 1] || parts[0];
+
+      document.getElementById('dailyModalTitle').innerHTML = `<i class="fas fa-calendar-day"></i> ยอดขายรายวัน : ประจำเดือน ${escHtml(mName)} ${escHtml(parts[1])}`;
+
+      const tbody = document.getElementById('daily-summary-body');
+      let html = '';
+
+      if (!monthData.dailyList || monthData.dailyList.length === 0) {
+        html = '<tr><td colspan="9" class="text-center py-4 text-muted">ไม่มีข้อมูล</td></tr>';
+      } else {
+        monthData.dailyList.forEach(day => {
+          html += `<tr>
+            <td class="fw-bold text-dark">${escHtml(day.label)}</td>
+            <td class="text-secondary">${toNum(day.totalOrders).toLocaleString()} <small>บิล</small></td>
+            <td class="fw-bold text-success">${toNum(day.totalSales).toLocaleString()}</td>
+            <td>${toNum(day.items[0]).toLocaleString()}</td>
+            <td>${toNum(day.items[1]).toLocaleString()}</td>
+            <td>${toNum(day.items[2]).toLocaleString()}</td>
+            <td>${toNum(day.items[3]).toLocaleString()}</td>
+            <td>${toNum(day.items[4]).toLocaleString()}</td>
+            <td>${toNum(day.items[5]).toLocaleString()}</td>
+          </tr>`;
+        });
+      }
+
+      tbody.innerHTML = html;
+      dailyModalInstance.show();
+    }
+
+    // ----- ค้นหาประวัติลูกค้า -----
+    async function searchHistory() {
+      const query = document.getElementById('search-history-input').value.trim();
+      if (!query) {
+        Swal.fire({ icon: 'warning', title: 'แจ้งเตือน', text: 'กรุณาพิมพ์ชื่อ หรือ เบอร์โทรที่ต้องการค้นหาก่อนครับ', toast: true, position: 'top', timer: 3000, showConfirmButton: false });
+        return;
+      }
+
+      Swal.fire({ title: 'กำลังค้นหาข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'searchCustomerHistory', pin: API_PIN, query: query })
+        });
+        const res = await response.json();
+
+        if (res.status === 'success') {
+          Swal.close();
+          renderHistoryModal(res.data || [], query);
+        } else {
+          Swal.fire('ข้อผิดพลาด', res.message, 'error');
+        }
+      } catch (e) {
+        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้', 'error');
+      }
+    }
+
+    function renderHistoryModal(data, query) {
+      const tbody = document.getElementById('history-table-body');
+      document.getElementById('historyModalTitle').innerHTML = `<i class="fas fa-search"></i> ผลการค้นหา: <span class="text-warning">"${escHtml(query)}"</span>`;
+
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-5"><i class="fas fa-folder-open fs-1 text-light mb-3 d-block"></i>ไม่พบประวัติการสั่งซื้อของลูกค้ารายนี้</td></tr>';
+      } else {
+        let html = '';
+        const productNames = ['เทียนเค็ม', 'เทียนหวาน', 'เข่งธรรมดา', 'เข่งมะพร้าว', 'ข้าวต้มมัด', 'บะจ่าง'];
+        const units = ['ลูก', 'ลูก', 'คู่', 'คู่', 'มัด', 'ลูก'];
+
+        data.forEach(row => {
+          let itemsDetail = '';
+          for (let i = 0; i < 6; i++) {
+            const qty = toNum(row.items[i]);
+            if (qty > 0) {
+              itemsDetail += `<div class="text-start small mb-1 border-bottom pb-1"><i class="fas fa-caret-right text-primary"></i> ${productNames[i]} <span class="fw-bold text-dark">${qty.toLocaleString()}</span> ${units[i]}</div>`;
+            }
+          }
+          if (!itemsDetail) itemsDetail = '<span class="text-muted">-</span>';
+
+          const noteText = row.note
+            ? `<div class="text-danger small text-start">${escHtml(row.note).replace(/\n/g, '<br>')}</div>`
+            : '<span class="text-muted">-</span>';
+
+          const orderInfo = `<div class="fw-bold text-primary mb-1">${escHtml(row.orderId)}</div><div class="text-muted small"><i class="far fa-clock"></i> ${escHtml(row.orderTime)}</div>`;
+          const custInfo = `<div class="fw-bold text-dark mb-1">${escHtml(row.custName)} <span class="text-muted fw-normal ms-1"><i class="fas fa-phone-alt small"></i> ${escHtml(row.phone)}</span></div>
+            <div class="text-secondary small text-start" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;" title="${escHtml(row.address)}"><i class="fas fa-map-marker-alt text-danger"></i> ${escHtml(row.address)}</div>`;
+
+          html += `<tr>
+            <td>${orderInfo}</td>
+            <td class="text-start">${custInfo}</td>
+            <td>${itemsDetail}</td>
+            <td class="fw-bold text-primary">${escHtml(row.deliverDate)} <br><small class="text-muted">${escHtml(row.deliverTime)}</small></td>
+            <td class="fw-bold text-danger fs-6">${toNum(row.totalPrice).toLocaleString()} ฿</td>
+            <td>${noteText}</td>
+          </tr>`;
+        });
+        tbody.innerHTML = html;
+      }
+      historyModalInstance.show();
     }
   </script>
 </body>
