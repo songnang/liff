@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ร้านขนมเทียนสองนาง 1.07</title>
+  <title>ร้านขนมเทียนสองนาง 1.08</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  
+
   <style>
     button, input, select, textarea { touch-action: manipulation; }
-    body { background-color: #fcf3eb; font-family: 'Sarabun', sans-serif; padding-bottom: 90px; }
-    .header-bg { 
-      background-color: #ffe0b2; 
-      background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://raw.githubusercontent.com/songnang/liff/main/songnang-bg.png'); 
-      background-size: cover; background-position: center; color: #d35400; padding: 25px 15px; border-radius: 0 0 30px 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    body { background-color: #fcf3eb; font-family: 'Sarabun', sans-serif; padding-bottom: 100px; }
+    .header-bg {
+      background-color: #ffe0b2;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://raw.githubusercontent.com/songnang/liff/main/songnang-bg.png');
+      background-size: cover; background-position: center; color: #d35400; padding: 25px 15px; border-radius: 0 0 30px 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
     .card { border: none; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; overflow: hidden; }
     .card-header { background-color: #d35400; color: white; font-weight: bold; border-bottom: none; }
@@ -23,11 +24,11 @@
     .form-control, .form-select { border-radius: 10px; border: 1px solid #ffcc80; }
     .form-control:focus, .form-select:focus { border-color: #d35400; box-shadow: 0 0 0 0.2rem rgba(211, 84, 0, 0.25); }
     .qty-input { border: 1px solid #ddd !important; border-radius: 5px !important; margin: 0 5px; }
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 15px 20px; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); z-index: 1000; border-radius: 20px 20px 0 0; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 14px 20px; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); z-index: 1000; border-radius: 20px 20px 0 0; }
     #loading-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fcf3eb; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
     #main-app { display: none; }
     .spinner-orange { width: 3rem; height: 3rem; color: #d35400; }
-    .greeting-text { font-size: 1.1em; color: #0288d1; font-weight: bold; margin-top: 10px; background: rgba(255,255,255,0.8); padding: 5px 15px; border-radius: 20px; display: inline-block; }
+    .greeting-text { font-size: 1.1em; color: #0288d1; font-weight: bold; margin-top: 10px; background: rgba(255,255,255,0.85); padding: 5px 15px; border-radius: 20px; display: inline-block; }
   </style>
 </head>
 <body>
@@ -56,8 +57,12 @@
           <div class="card-header"><i class="fas fa-shopping-basket"></i> เลือกรายการสินค้า</div>
           <div class="card-body p-0">
             <div id="product-list" class="list-group list-group-flush"></div>
+
+            <!-- แถบแจ้งเตือนขั้นต่ำขนมเข่งแบบ Inline (ไม่เด้ง Popup รบกวนตอนกด +) -->
+            <div id="kheng-warning" class="alert alert-danger rounded-0 mb-0 py-2 px-3 small fw-bold" style="display: none;"></div>
+
             <div class="p-3 bg-light text-center border-top">
-              <span class="text-muted small">น้ำหนักขนมรวม: <strong id="slip_weight" class="text-danger">0.00</strong> กก.</span>
+              <span class="text-muted small">น้ำหนักขนมที่ส่ง EMS ได้รวม: <strong id="slip_weight" class="text-danger">0.00</strong> กก.</span>
             </div>
           </div>
         </div>
@@ -74,7 +79,7 @@
                 <option value="EMS">4. EMS</option>
               </select>
             </div>
-            
+
             <div class="row g-2 mb-3">
               <div class="col-6">
                 <label class="form-label fw-bold text-secondary small">วันที่รับของ</label>
@@ -86,14 +91,15 @@
                   <option value="06:00">06:00 น.</option><option value="07:00">07:00 น.</option><option value="08:00">08:00 น.</option>
                   <option value="09:00">09:00 น.</option><option value="10:00">10:00 น.</option><option value="11:00">11:00 น.</option>
                   <option value="12:00">12:00 น.</option><option value="13:00">13:00 น.</option><option value="14:00">14:00 น.</option>
-                  <option value="15:00">15:00 น.</option><option value="16:00">16:00 น.</option><option value="17:00">17:00 น.</option><option value="18:00">18:00 น.</option>
+                  <option value="15:00">15:00 น.</option><option value="16:00">16:00 น.</option><option value="17:00">17:00 น.</option>
+                  <option value="18:00">18:00 น.</option>
                 </select>
               </div>
             </div>
-            
-            <div class="mb-3" id="rider_shipping_box" style="display:none;">
+
+            <div class="mb-3" id="rider_shipping_box" style="display: none;">
               <label class="form-label fw-bold text-primary small">ระบุค่าจัดส่งตามแอป (บาท) <span class="text-danger">*</span></label>
-              <input type="number" inputmode="numeric" class="form-control border-primary" id="rider_shipping_fee" placeholder="ตัวอย่าง: 65 (เก็บปลายทางใส่ 0)" oninput="updateCart()">
+              <input type="number" inputmode="numeric" min="0" class="form-control border-primary" id="rider_shipping_fee" placeholder="ตัวอย่าง: 65 (เก็บปลายทางใส่ 0)" oninput="updateCart()">
             </div>
           </div>
         </div>
@@ -118,10 +124,12 @@
 
         <div class="bottom-bar d-flex justify-content-between align-items-center">
           <div>
-            <div class="text-muted small fw-bold mb-1">ยอดชำระสุทธิ</div>
+            <div class="text-muted small fw-bold mb-1">
+              ยอดชำระสุทธิ <span id="shipping-note" class="text-primary fw-normal"></span>
+            </div>
             <h3 class="text-danger fw-bold mb-0" style="line-height: 1;"><span id="display_total">0</span> <small class="fs-6">฿</small></h3>
           </div>
-          <button type="submit" id="btn-submit" class="btn btn-success fw-bold px-4 rounded-pill shadow-sm" disabled>
+          <button type="submit" id="btn-submit" class="btn btn-success fw-bold px-4 py-2 rounded-pill shadow-sm" disabled>
             สั่งซื้อ <i class="fas fa-chevron-right"></i>
           </button>
         </div>
@@ -131,57 +139,85 @@
 
   <script>
     // ========================================================
-    // ⚠️ ใส่ลิงก์ Web App และ LIFF ID ของคุณที่นี่
+    // ⚠️ ลิงก์ Web App และ LIFF ID ของร้าน
     // ========================================================
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzWc15zr2NcgV88XvwNumRrXng57Saka0Nhj8PAGpPZ2yT0lg15xGA-18luLVoteDSF/exec"; 
-    const LIFF_ID = "2009156099-XkhIO3sS"; 
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzWc15zr2NcgV88XvwNumRrXng57Saka0Nhj8PAGpPZ2yT0lg15xGA-18luLVoteDSF/exec";
+    const LIFF_ID = "2009156099-XkhIO3sS";
+    const RIDER_METHOD_VALUE = "Rider (Lineman/Grab/LalaMove)";
 
     let products = [];
     let isDataLoaded = false;
+    let isSubmitting = false;
     let lineProfile = null;
-    let minKhengRequired = 30; // 🟢 ตัวแปรเก็บจำนวนขั้นต่ำ (ค่า Default)
+    let minKhengRequired = 30;
+
+    function escHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // แปลงวันที่เป็น YYYY-MM-DD ตามเวลาท้องถิ่น (ไม่คลาดเคลื่อนจาก UTC)
+    function formatLocalDateISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     const timeoutTimer = setTimeout(() => {
       if (!isDataLoaded) {
         Swal.fire({
-          icon: 'warning', title: 'การเชื่อมต่อล่าช้า',
+          icon: 'warning',
+          title: 'การเชื่อมต่อล่าช้า',
           text: 'ระบบทำงานหนัก หรืออินเทอร์เน็ตไม่เสถียร กรุณากดปุ่มด้านล่างเพื่อโหลดหน้าเว็บใหม่อีกครั้งครับ',
-          confirmButtonText: '<i class="fas fa-sync-alt"></i> โหลดหน้าเว็บใหม่', confirmButtonColor: '#d35400',
-          allowOutsideClick: false, allowEscapeKey: false
-        }).then((result) => { if (result.isConfirmed) window.location.reload(); });
+          confirmButtonText: '<i class="fas fa-sync-alt"></i> โหลดหน้าเว็บใหม่',
+          confirmButtonColor: '#d35400',
+          allowOutsideClick: false,
+          allowEscapeKey: false
+        }).then((result) => {
+          if (result.isConfirmed) window.location.reload();
+        });
       }
     }, 12000);
 
     window.onload = async function() {
-      const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
-      document.getElementById('deliver_date').value = tmr.toISOString().split('T')[0];
+      const today = new Date();
+      const tomorrow = new Date();
+      tomorrow.setDate(today.getDate() + 1);
+      const dateInput = document.getElementById('deliver_date');
+      dateInput.min = formatLocalDateISO(today);
+      dateInput.value = formatLocalDateISO(tomorrow);
 
       try {
         await liff.init({ liffId: LIFF_ID, withLoginOnExternalBrowser: true });
         if (!liff.isLoggedIn()) { liff.login(); return; }
 
         lineProfile = await liff.getProfile();
-        document.getElementById('cust_lineid').value = lineProfile.displayName; 
+        document.getElementById('cust_lineid').value = lineProfile.displayName;
         document.getElementById('line_uid').value = lineProfile.userId;
-        
-        document.getElementById('greeting-name').innerHTML = `สวัสดีคุณ <span class="text-danger">${lineProfile.displayName}</span> 💖`;
+
+        document.getElementById('greeting-name').innerHTML = `สวัสดีคุณ <span class="text-danger">${escHtml(lineProfile.displayName)}</span> 💖`;
         document.getElementById('loading-text').innerText = "กำลังดึงข้อมูลร้านค้า...";
 
         const res = await fetch(WEB_APP_URL, {
-          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'getInitData', uid: lineProfile.userId })
         });
-        
+
         const data = await res.json();
         if (data.status === 'success') {
-          products = data.products; 
-          minKhengRequired = parseInt(data.minKheng) || 0; // 🟢 อัปเดตค่าจาก Google Sheet
+          products = data.products || [];
+          minKhengRequired = parseInt(data.minKheng, 10) || 0;
           renderProducts();
 
-          if(data.user && data.user.found) {
-            document.getElementById('cust_phone').value = data.user.phone;
-            document.getElementById('cust_name').value = data.user.name;
-            document.getElementById('cust_add').value = data.user.address;
+          if (data.user && data.user.found) {
+            document.getElementById('cust_phone').value = data.user.phone || '';
+            document.getElementById('cust_name').value = data.user.name || '';
+            document.getElementById('cust_add').value = data.user.address || '';
           } else {
             document.getElementById('cust_name').value = lineProfile.displayName;
           }
@@ -193,14 +229,15 @@
         document.getElementById('main-app').style.display = 'block';
 
       } catch (err) {
+        clearTimeout(timeoutTimer);
         Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง', 'error');
       }
     };
 
     let phoneTimeout = null;
     function handlePhoneInput(e) {
-      let val = e.target.value.replace(/\D/g, '');
-      let formatted = !val[3] ? val : val.slice(0,3) + '-' + val.slice(3,6) + (val[6] ? '-' + val.slice(6,10) : '');
+      let val = e.target.value.replace(/\D/g, '').slice(0, 10);
+      let formatted = !val[3] ? val : val.slice(0, 3) + '-' + val.slice(3, 6) + (val[6] ? '-' + val.slice(6, 10) : '');
       e.target.value = formatted;
 
       if (val.length >= 10) {
@@ -212,14 +249,15 @@
     async function checkOldCustomerByPhone(phoneStr) {
       try {
         const res = await fetch(WEB_APP_URL, {
-          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'checkPhone', phone: phoneStr })
         });
         const data = await res.json();
-        
-        if(data.status === 'success' && data.user.found) {
-          document.getElementById('cust_name').value = data.user.name;
-          document.getElementById('cust_add').value = data.user.address;
+
+        if (data.status === 'success' && data.user && data.user.found) {
+          document.getElementById('cust_name').value = data.user.name || '';
+          document.getElementById('cust_add').value = data.user.address || '';
           Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'พบประวัติลูกค้าจากเบอร์โทร', showConfirmButton: false, timer: 2000 });
         }
       } catch (err) {}
@@ -228,120 +266,158 @@
     function renderProducts() {
       let html = '';
       products.forEach(p => {
-        if(p.isHidden) return; 
-        let stockHtml = p.isOutOfStock 
-          ? `<div class="bg-danger text-white text-center py-1 small fw-bold rounded mt-2">สินค้าหมดชั่วคราว</div>` 
+        if (p.isHidden) return;
+        const stockHtml = p.isOutOfStock
+          ? `<div class="bg-danger text-white text-center py-1 px-2 small fw-bold rounded mt-2">สินค้าหมดชั่วคราว</div>`
           : `<div class="input-group input-group-sm mt-2" style="width: 140px;">
-               <button class="btn btn-outline-danger btn-qty" type="button" onclick="adjustQty('${p.id}', -1)">-</button>
-               <input type="number" inputmode="numeric" pattern="[0-9]*" class="form-control text-center fw-bold qty-input" id="${p.id}" name="${p.id}" value="0" min="0" oninput="updateCart()">
-               <button class="btn btn-outline-success btn-qty" type="button" onclick="adjustQty('${p.id}', 1)">+</button>
+               <button class="btn btn-outline-danger btn-qty" type="button" onclick="adjustQty('${escHtml(p.id)}', -1)">-</button>
+               <input type="number" inputmode="numeric" pattern="[0-9]*" class="form-control text-center fw-bold qty-input" id="${escHtml(p.id)}" name="${escHtml(p.id)}" value="0" min="0" oninput="updateCart()">
+               <button class="btn btn-outline-success btn-qty" type="button" onclick="adjustQty('${escHtml(p.id)}', 1)">+</button>
              </div>`;
-        html += `<div class="list-group-item p-3"><div class="d-flex justify-content-between align-items-center"><div><h6 class="fw-bold text-dark mb-1">${p.name}</h6><div class="text-danger fw-bold">${p.price} ฿ <small class="text-muted fw-normal">/${p.unit}</small></div></div>${stockHtml}</div></div>`;
+        html += `<div class="list-group-item p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="fw-bold text-dark mb-1">${escHtml(p.name)}</h6>
+              <div class="text-danger fw-bold">${Number(p.price).toLocaleString()} ฿ <small class="text-muted fw-normal">/${escHtml(p.unit)}</small></div>
+            </div>
+            ${stockHtml}
+          </div>
+        </div>`;
       });
       document.getElementById('product-list').innerHTML = html;
     }
 
     function adjustQty(id, change) {
       const input = document.getElementById(id);
-      let newQty = (parseInt(input.value) || 0) + change;
-      if(newQty < 0) newQty = 0; input.value = newQty; updateCart();
+      if (!input) return;
+      let newQty = (parseInt(input.value, 10) || 0) + change;
+      if (newQty < 0) newQty = 0;
+      input.value = newQty;
+      updateCart();
     }
 
-function updateCart() {
-      let itemTotal = 0; 
-      let totalWeight = 0; 
-      let totalKheng = 0; 
+    function updateCart() {
+      let itemTotal = 0;
+      let totalWeight = 0;
+      let totalKheng = 0;
       let shippingCost = 0;
-      let method = document.getElementById('deliver_method').value;
-      
-      // 🟢 เพิ่มตัวแปรเช็คว่ามีของที่ห้ามส่ง EMS หรือไม่
-      let hasNonEmsItem = false; 
+      let hasNonEmsItem = false;
+
+      const methodEl = document.getElementById('deliver_method');
+      const method = methodEl.value;
 
       products.forEach(p => {
-        if(p.isHidden || p.isOutOfStock) return;
-        const qty = parseInt(document.getElementById(p.id).value) || 0; 
-        
+        if (p.isHidden || p.isOutOfStock) return;
+        const inputEl = document.getElementById(p.id);
+        if (!inputEl) return;
+
+        let qty = parseInt(inputEl.value, 10) || 0;
+        if (qty < 0) {
+          qty = 0;
+          inputEl.value = 0;
+        }
+
         if (qty > 0) {
           itemTotal += qty * p.price;
-          
-          if(p.isEms) {
+          if (p.isEms) {
             totalWeight += qty * p.weight;
           } else {
-            hasNonEmsItem = true; // ดักเจอข้าวต้มมัด หรือ บะจ่าง
+            hasNonEmsItem = true;
           }
-          
-          if(p.id === 'qty_plain' || p.id === 'qty_coco') totalKheng += qty;
+          if (p.id === 'qty_plain' || p.id === 'qty_coco') totalKheng += qty;
         }
       });
 
-      // 🟢 ดักจับกรณี: เลือก EMS แต่มีข้าวต้มมัด/บะจ่าง
+      // ดักจับกรณีเลือก EMS แต่มีข้าวต้มมัดหรือบะจ่าง
       if (method === 'EMS' && hasNonEmsItem) {
-        Swal.fire({ 
-          icon: 'warning', 
-          title: 'ไม่สามารถส่ง EMS ได้', 
-          text: 'ข้าวต้มมัดและบะจ่าง ไม่รับจัดส่งทางไปรษณีย์ครับ', 
-          confirmButtonColor: '#d35400' 
+        Swal.fire({
+          icon: 'warning',
+          title: 'ไม่สามารถส่ง EMS ได้',
+          text: 'ข้าวต้มมัดและบะจ่าง ไม่รับจัดส่งทางไปรษณีย์ครับ',
+          confirmButtonColor: '#d35400'
         });
-        document.getElementById('deliver_method').value = "รับเองหน้าร้าน"; // บังคับกลับไปหน้าร้าน
-        updateCart(); // สั่งให้ระบบคำนวณเงินใหม่ให้ถูกต้อง
-        return; // หยุดการทำงานของรอบนี้
+        methodEl.value = "รับเองหน้าร้าน";
+        updateCart();
+        return;
       }
 
       document.getElementById('slip_weight').innerText = (totalWeight / 1000).toFixed(2);
       const riderBox = document.getElementById('rider_shipping_box');
-      
+      const riderFeeInput = document.getElementById('rider_shipping_fee');
+
       if (method === 'EMS') {
         riderBox.style.display = 'none';
-        if(totalWeight > 0) {
-          let boxCost = totalWeight <= 3000 ? 10 : 20; let emsCost = 0;
-          if(totalWeight <= 1000) emsCost = 67; else if(totalWeight <= 1500) emsCost = 82; else if(totalWeight <= 2000) emsCost = 97;
-          else if(totalWeight <= 2500) emsCost = 105; else if(totalWeight <= 3000) emsCost = 122; else if(totalWeight <= 4000) emsCost = 145;
-          else if(totalWeight <= 5000) emsCost = 160; else if(totalWeight <= 6000) emsCost = 185; else if(totalWeight <= 7000) emsCost = 210;
-          else if(totalWeight <= 8000) emsCost = 245; else emsCost = 300;
+        if (totalWeight > 0) {
+          const boxCost = totalWeight <= 3000 ? 10 : 20;
+          let emsCost = 0;
+          if (totalWeight <= 1000) emsCost = 67;
+          else if (totalWeight <= 1500) emsCost = 82;
+          else if (totalWeight <= 2000) emsCost = 97;
+          else if (totalWeight <= 2500) emsCost = 105;
+          else if (totalWeight <= 3000) emsCost = 122;
+          else if (totalWeight <= 4000) emsCost = 145;
+          else if (totalWeight <= 5000) emsCost = 160;
+          else if (totalWeight <= 6000) emsCost = 185;
+          else if (totalWeight <= 7000) emsCost = 210;
+          else if (totalWeight <= 8000) emsCost = 245;
+          else emsCost = 300;
           shippingCost = boxCost + emsCost;
         }
-      } else if (method === 'Raider (Lineman/Grab/LalaMove)') {
-        riderBox.style.display = 'block'; shippingCost = parseInt(document.getElementById('rider_shipping_fee').value) || 0;
+      } else if (method === RIDER_METHOD_VALUE) {
+        riderBox.style.display = 'block';
+        let fee = parseInt(riderFeeInput.value, 10);
+        if (!isNaN(fee) && fee < 0) {
+          fee = 0;
+          riderFeeInput.value = 0;
+        }
+        shippingCost = isNaN(fee) ? 0 : fee;
       } else {
-        riderBox.style.display = 'none'; shippingCost = 0;
+        riderBox.style.display = 'none';
+        shippingCost = 0;
       }
 
-      let grandTotal = itemTotal + shippingCost;
+      const grandTotal = itemTotal + shippingCost;
       document.getElementById('display_total').innerText = grandTotal.toLocaleString();
       document.getElementById('total_price_hidden').value = grandTotal;
       document.getElementById('shipping_hidden').value = shippingCost;
+      document.getElementById('shipping-note').innerText = shippingCost > 0 ? `(รวมค่าส่ง ${shippingCost.toLocaleString()} ฿)` : '';
+
+      // ตรวจสอบเงื่อนไขขั้นต่ำขนมเข่งแบบ Inline
+      const khengWarning = document.getElementById('kheng-warning');
+      const isKhengBelowMin = minKhengRequired > 0 && totalKheng > 0 && totalKheng < minKhengRequired;
+      if (isKhengBelowMin) {
+        const remain = minKhengRequired - totalKheng;
+        khengWarning.innerHTML = `<i class="fas fa-exclamation-triangle me-1"></i> ขนมเข่งต้องสั่งรวมกันขั้นต่ำ ${minKhengRequired} คู่ขึ้นไป (ยังขาดอีก ${remain} คู่)`;
+        khengWarning.style.display = 'block';
+      } else {
+        khengWarning.style.display = 'none';
+      }
 
       const btn = document.getElementById('btn-submit');
-      if (itemTotal === 0) { 
-        btn.disabled = true; 
-      } 
-      // 🟢 เช็คว่าถ้ามีการตั้งค่าขั้นต่ำ (>0) และลูกค้าสั่งขนมเข่งมาไม่ถึงเกณฑ์ ถึงจะบล็อกปุ่ม
-      else if (minKhengRequired > 0 && totalKheng > 0 && totalKheng < minKhengRequired) { 
-        btn.disabled = true; 
-        Swal.fire({ 
-          icon: 'warning', 
-          title: 'สั่งขั้นต่ำไม่ถึงเกณฑ์', 
-          text: `ขนมเข่งต้องสั่งรวมกันขั้นต่ำ ${minKhengRequired} คู่ขึ้นไปครับ`, 
-          toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 
-        }); 
-      } 
-      else if (method === 'Raider (Lineman/Grab/LalaMove)' && document.getElementById('rider_shipping_fee').value === "") { 
-        btn.disabled = true; 
-      } 
-      else { 
-        btn.disabled = false; 
+      if (itemTotal === 0 || isKhengBelowMin) {
+        btn.disabled = true;
+      } else if (method === RIDER_METHOD_VALUE && riderFeeInput.value.trim() === "") {
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
       }
     }
-    
-    // 🟢 2. เพิ่ม Popup ให้กดยืนยันอีกครั้ง ป้องกันการเผลอกด
+
     async function submitForm(e) {
       e.preventDefault();
+      if (isSubmitting) return;
+
       const formObj = Object.fromEntries(new FormData(document.getElementById('orderForm')).entries());
-      if (parseInt(formObj.total_price_hidden) === 0) return;
+      if (parseInt(formObj.total_price_hidden, 10) <= 0) return;
+
+      const shippingVal = parseInt(formObj.shipping_hidden, 10) || 0;
+      const shippingDetailHtml = shippingVal > 0
+        ? `<div class="small text-muted mb-1">(รวมค่าจัดส่ง/ค่ากล่อง ${shippingVal.toLocaleString()} บาท)</div>`
+        : '';
 
       const confirmResult = await Swal.fire({
         title: 'ยืนยันคำสั่งซื้อ?',
-        html: `ยอดชำระสุทธิของคุณคือ <b class="text-danger fs-4">${Number(formObj.total_price_hidden).toLocaleString()} บาท</b><br><span style="font-size:0.9em; color:#666;">(ตรวจสอบรายการให้ถูกต้องก่อนกดยืนยัน)</span>`,
+        html: `ยอดชำระสุทธิของคุณคือ <b class="text-danger fs-4">${Number(formObj.total_price_hidden).toLocaleString()} บาท</b>${shippingDetailHtml}<span style="font-size:0.9em; color:#666;">(ตรวจสอบรายการให้ถูกต้องก่อนกดยืนยัน)</span>`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#28a745',
@@ -350,25 +426,52 @@ function updateCart() {
         cancelButtonText: 'ยกเลิก'
       });
 
-      // ถ้ายกเลิก หรือ ปิด Popup ให้หยุดการทำงาน
-      if (!confirmResult.isConfirmed) {
-        return; 
-      }
+      if (!confirmResult.isConfirmed) return;
 
-      Swal.fire({ title: 'กำลังส่งออเดอร์...', text: 'กรุณารอสักครู่ ระบบกำลังบันทึกข้อมูลครับ', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+      isSubmitting = true;
+      const btnSubmit = document.getElementById('btn-submit');
+      btnSubmit.disabled = true;
+
+      Swal.fire({
+        title: 'กำลังส่งออเดอร์...',
+        text: 'กรุณารอสักครู่ ระบบกำลังบันทึกข้อมูลครับ',
+        allowOutsideClick: false,
+        didOpen: () => { Swal.showLoading(); }
+      });
 
       try {
         const res = await fetch(WEB_APP_URL, {
-          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'submitOrder', form: formObj }) 
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'submitOrder', form: formObj })
         });
         const result = await res.json();
-        
+
         if (result.status === 'success') {
-          Swal.fire({ icon: 'success', title: 'ส่งออเดอร์เรียบร้อย!', text: 'ใบเสร็จถูกส่งไปที่แชท LINE ของคุณแล้วครับ', confirmButtonText: 'ปิดหน้าต่าง', confirmButtonColor: '#28a745'
-          }).then(() => { liff.closeWindow(); });
-        } else Swal.fire('ข้อผิดพลาด', result.message, 'error');
-      } catch (err) { Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'error'); }
+          const billMsg = result.orderId ? `เลขที่บิล ${result.orderId}\n` : '';
+          Swal.fire({
+            icon: 'success',
+            title: 'ส่งออเดอร์เรียบร้อย!',
+            text: `${billMsg}ใบเสร็จถูกส่งไปที่แชท LINE ของคุณแล้วครับ`,
+            confirmButtonText: 'ปิดหน้าต่าง',
+            confirmButtonColor: '#28a745'
+          }).then(() => {
+            if (liff.isInClient()) {
+              liff.closeWindow();
+            } else {
+              window.location.reload();
+            }
+          });
+        } else {
+          isSubmitting = false;
+          updateCart();
+          Swal.fire('ข้อผิดพลาด', result.message, 'error');
+        }
+      } catch (err) {
+        isSubmitting = false;
+        updateCart();
+        Swal.fire('ข้อผิดพลาด', 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'error');
+      }
     }
   </script>
 </body>
